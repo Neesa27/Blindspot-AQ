@@ -14,7 +14,8 @@ Air pollution originates from various sources, one of which is often overlooked 
 It is also widely agreed upon that pollution is highest on and near major roads. According to the American lung Association, areas near high-traffic roadways often have much higher levels of pollution than the rest of the community and, air pollution from motor vehicles can harm health in a range of ways. For example, nitrogen oxides worsen asthma and increase risk of infection. Additionally, industries are notorious for contributing significantly to air pollution. A study in the International Journal of Health Sciences states that 51% of air pollution in India is caused by industries. 
 
 ## The problem
-Air monitors are placed in only some locations, so pollution near kilns, roads and industry can go unrecorded. Considering that industries, roads and kilns are mostly located in poorer neighborhoods on the outskirts of cities, pollution disproportionately affects poor communities. Additionally, although studies mapping brick kilns and their affect on pollution as well as a map of an interactive map of brick kilns in the NCR region exists, nobody has yet combined data for hospitals and schools, and brick kilns, major roads and industries to map where pollution is most likely to exist and most likely to harm people. 
+Air monitors are placed in only some locations, so pollution near kilns, roads and industry can go unrecorded. Considering that industries, roads and kilns are mostly located in poorer neighborhoods on the outskirts of cities, pollution disproportionately affects poor communities. Additionally, although a study mapping brick kilns and their affect on pollution (https://www.newindianexpress.com/india/2026/Sep/25/for-the-first-time-brick-kilns-across-india-mapped-to-track-pollution-carbon-emissions
+) as well as a map of an interactive map of brick kilns in the NCR region (KilnWatch) exists, nobody has yet combined data for hospitals and schools, and brick kilns, major roads and industries to map where pollution is most likely to exist and most likely to harm people. 
 
 ## Who is most at risk
 Air pollution harms everyone, but children, older people and people
@@ -121,7 +122,7 @@ If that action follows, it could mean:
 4. `python build_all.py`
 
 ## What already exists
-KilnWatch maps brick kilns against schools in Delhi-NCR. Our focus is gaps in monitoring across other cities. Additionally, our program also considers major roads, industries and hospitals when mapping where the pollution affects vulnerable people the most. 
+KilnWatch (https://rashmi049-clutch.github.io/kilnwatch/dashboard/) maps brick kilns against schools in Delhi-NCR. Our focus is gaps in monitoring across other cities. Additionally, our program also considers major roads, industries and hospitals when mapping where the pollution affects vulnerable people the most. 
 
 ## Limits and future iterations
 - This does not measure pollution or exposure.
