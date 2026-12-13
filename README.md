@@ -161,3 +161,7 @@ https://iris.who.int/server/api/core/bitstreams/3a7708be-3c8b-43d4-a384-0b52444d
 https://cdn.who.int/media/docs/default-source/air-pollution-documents/air-quality-and-health/m3_health-effects-ap.pdf?sfvrsn=c321d085_3&download=true
 
 https://www.undrr.org/understanding-disaster-risk/terminology/hips/en0103
+
+
+## AI Usage
+Claude was used to debug code and come up with the formula linking number of schools and hospitals to number of brick kilns, major roads and industries in an area to generate a score and a map.
