@@ -47,7 +47,7 @@ Government pollution control officers who want to decide where to monitor first 
 Each roughly 2 km square is scored on nearby pollution sources (brick
 kilns, industrial areas, major roads), mapped schools and hospitals,
 and distance to the nearest active monitor. The top places get a pin,
-and a button drafts an email to the regional office.
+and a button drafts an email (with a template) to the regional office.
 
 | File | What it does |
 |---|---|
