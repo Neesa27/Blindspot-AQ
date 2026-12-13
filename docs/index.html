@@ -1,0 +1,3695 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b923fd13b25731fe45f76713f7902bcf {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    <div style='position:fixed;bottom:20px;left:10px;z-index:9999;background:white;color:black;padding:8px;max-width:260px;font-size:12px'>Darker red = higher priority for a monitor. This is a screening estimate, not a pollution measurement. Data: OpenStreetMap, OpenAQ, kiln map (see README).</div>
+    
+            <div class="folium-map" id="map_b923fd13b25731fe45f76713f7902bcf" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b923fd13b25731fe45f76713f7902bcf = L.map(
+                "map_b923fd13b25731fe45f76713f7902bcf",
+                {
+                    center: [26.450000000000003, 80.35],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 11,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_ca5a9633e6a1f9aa1cfa63f07f3f7598 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ca5a9633e6a1f9aa1cfa63f07f3f7598.addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+            var rectangle_8437e53d889cf175cc46ae609543fc22 = L.rectangle(
+                [[26.3, 80.25999999999999], [26.320000000000004, 80.28]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.171522908684932, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_a7d684e45581c5ea45a6181577c7ab09 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_abd6c81527f6e3b27da93181390aa735 = $(`<div id="html_abd6c81527f6e3b27da93181390aa735" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 4<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 14.3 km</div>`)[0];
+                popup_a7d684e45581c5ea45a6181577c7ab09.setContent(html_abd6c81527f6e3b27da93181390aa735);
+            
+        
+
+        rectangle_8437e53d889cf175cc46ae609543fc22.bindPopup(popup_a7d684e45581c5ea45a6181577c7ab09)
+        ;
+
+        
+    
+    
+            var rectangle_972075568de3fbce7fc610f2e33281de = L.rectangle(
+                [[26.3, 80.27999999999999], [26.320000000000004, 80.3]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12272917412287483, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_ee8dc0d7c2786fc08ccdff37881999d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b3b18dc1d24d628a288085aee73d8905 = $(`<div id="html_b3b18dc1d24d628a288085aee73d8905" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 3<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 13.6 km</div>`)[0];
+                popup_ee8dc0d7c2786fc08ccdff37881999d3.setContent(html_b3b18dc1d24d628a288085aee73d8905);
+            
+        
+
+        rectangle_972075568de3fbce7fc610f2e33281de.bindPopup(popup_ee8dc0d7c2786fc08ccdff37881999d3)
+        ;
+
+        
+    
+    
+            var rectangle_ca3c1a922742291f23f4698e2ec87279 = L.rectangle(
+                [[26.3, 80.29999999999998], [26.320000000000004, 80.32]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11470963495940621, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_38a201b0bd588e2fc506a0e8126d5978 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ca06cba17e50794791527a94ff43e330 = $(`<div id="html_ca06cba17e50794791527a94ff43e330" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 13.2 km</div>`)[0];
+                popup_38a201b0bd588e2fc506a0e8126d5978.setContent(html_ca06cba17e50794791527a94ff43e330);
+            
+        
+
+        rectangle_ca3c1a922742291f23f4698e2ec87279.bindPopup(popup_38a201b0bd588e2fc506a0e8126d5978)
+        ;
+
+        
+    
+    
+            var rectangle_644cc8755c10d58f76fde3faef6af982 = L.rectangle(
+                [[26.3, 80.33999999999997], [26.320000000000004, 80.35999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10740340017289582, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_bbb162c2c143a3287e7a7f0ae39d55f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f81cc49e67b73e41ba21e0a3fbfa5a85 = $(`<div id="html_f81cc49e67b73e41ba21e0a3fbfa5a85" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 13.3 km</div>`)[0];
+                popup_bbb162c2c143a3287e7a7f0ae39d55f7.setContent(html_f81cc49e67b73e41ba21e0a3fbfa5a85);
+            
+        
+
+        rectangle_644cc8755c10d58f76fde3faef6af982.bindPopup(popup_bbb162c2c143a3287e7a7f0ae39d55f7)
+        ;
+
+        
+    
+    
+            var rectangle_53f1de29f5a96af75cd1d3386211eac0 = L.rectangle(
+                [[26.3, 80.35999999999997], [26.320000000000004, 80.37999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11534088578629215, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_6d01dfa482132d11102616f0226f6453 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e874ac0a1086c60d62102ed4829df440 = $(`<div id="html_e874ac0a1086c60d62102ed4829df440" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 13.8 km</div>`)[0];
+                popup_6d01dfa482132d11102616f0226f6453.setContent(html_e874ac0a1086c60d62102ed4829df440);
+            
+        
+
+        rectangle_53f1de29f5a96af75cd1d3386211eac0.bindPopup(popup_6d01dfa482132d11102616f0226f6453)
+        ;
+
+        
+    
+    
+            var rectangle_031cecfba8cfd69e12e1c463510aedff = L.rectangle(
+                [[26.3, 80.37999999999997], [26.320000000000004, 80.39999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11616237972806666, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_3b071a64a6347f5d7afa387594b10c1d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf804019d71f1f528ac7066e958e00b5 = $(`<div id="html_bf804019d71f1f528ac7066e958e00b5" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 14.5 km</div>`)[0];
+                popup_3b071a64a6347f5d7afa387594b10c1d.setContent(html_bf804019d71f1f528ac7066e958e00b5);
+            
+        
+
+        rectangle_031cecfba8cfd69e12e1c463510aedff.bindPopup(popup_3b071a64a6347f5d7afa387594b10c1d)
+        ;
+
+        
+    
+    
+            var rectangle_cf17fea0385ae13ec6c43486f7da855c = L.rectangle(
+                [[26.3, 80.45999999999995], [26.320000000000004, 80.47999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1752723397821847, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_bb25203a7214405940e7330ef8eb6039 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e9878b11927f4a3a6c8a82fe2bcf3084 = $(`<div id="html_e9878b11927f4a3a6c8a82fe2bcf3084" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 19.4 km</div>`)[0];
+                popup_bb25203a7214405940e7330ef8eb6039.setContent(html_e9878b11927f4a3a6c8a82fe2bcf3084);
+            
+        
+
+        rectangle_cf17fea0385ae13ec6c43486f7da855c.bindPopup(popup_bb25203a7214405940e7330ef8eb6039)
+        ;
+
+        
+    
+    
+            var rectangle_a78f902f89779dbab4efb0019d32f8db = L.rectangle(
+                [[26.3, 80.47999999999995], [26.320000000000004, 80.49999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.15555555555555556, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_6f7ef4865da722fcfb5f384a4e11c407 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ea2ab8f6557893ea240530bc318f52c7 = $(`<div id="html_ea2ab8f6557893ea240530bc318f52c7" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 5<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 20.9 km</div>`)[0];
+                popup_6f7ef4865da722fcfb5f384a4e11c407.setContent(html_ea2ab8f6557893ea240530bc318f52c7);
+            
+        
+
+        rectangle_a78f902f89779dbab4efb0019d32f8db.bindPopup(popup_6f7ef4865da722fcfb5f384a4e11c407)
+        ;
+
+        
+    
+    
+            var rectangle_f1750d9ce71e0e4fab4e752d8258c66e = L.rectangle(
+                [[26.32, 80.22], [26.340000000000003, 80.24000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10809403610773823, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_571551e4a0401b7abf65b1c2c0c5638b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_338642d07bdb2454bb101720faacb789 = $(`<div id="html_338642d07bdb2454bb101720faacb789" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 14.6 km</div>`)[0];
+                popup_571551e4a0401b7abf65b1c2c0c5638b.setContent(html_338642d07bdb2454bb101720faacb789);
+            
+        
+
+        rectangle_f1750d9ce71e0e4fab4e752d8258c66e.bindPopup(popup_571551e4a0401b7abf65b1c2c0c5638b)
+        ;
+
+        
+    
+    
+            var rectangle_c7ee474d50c758f10926ede4478790a2 = L.rectangle(
+                [[26.32, 80.24], [26.340000000000003, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10740776638293152, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_e5be38e083c70a2c97da92995ce9ec2b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_137fab2d100ea1bd1f62816aacfd0258 = $(`<div id="html_137fab2d100ea1bd1f62816aacfd0258" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 13.3 km</div>`)[0];
+                popup_e5be38e083c70a2c97da92995ce9ec2b.setContent(html_137fab2d100ea1bd1f62816aacfd0258);
+            
+        
+
+        rectangle_c7ee474d50c758f10926ede4478790a2.bindPopup(popup_e5be38e083c70a2c97da92995ce9ec2b)
+        ;
+
+        
+    
+    
+            var rectangle_4d29c1c873e5de2a9b7697457468d1f2 = L.rectangle(
+                [[26.32, 80.25999999999999], [26.340000000000003, 80.28]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.13416149746860717, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_c36a7b4df268f1fe61c6f9b50f3d9774 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cc7af5c961b6f67d0fd81cf90306909c = $(`<div id="html_cc7af5c961b6f67d0fd81cf90306909c" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 5<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 12.3 km</div>`)[0];
+                popup_c36a7b4df268f1fe61c6f9b50f3d9774.setContent(html_cc7af5c961b6f67d0fd81cf90306909c);
+            
+        
+
+        rectangle_4d29c1c873e5de2a9b7697457468d1f2.bindPopup(popup_c36a7b4df268f1fe61c6f9b50f3d9774)
+        ;
+
+        
+    
+    
+            var rectangle_d7c6f9cd6ca43cb738eba0c8b0fddabe = L.rectangle(
+                [[26.32, 80.27999999999999], [26.340000000000003, 80.3]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.16397605901961881, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_1b24066ffb9be0062f7cdf7b59ab5a6d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_21eec1bc29a847f1f2f59629eebf99c3 = $(`<div id="html_21eec1bc29a847f1f2f59629eebf99c3" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 7<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 11.5 km</div>`)[0];
+                popup_1b24066ffb9be0062f7cdf7b59ab5a6d.setContent(html_21eec1bc29a847f1f2f59629eebf99c3);
+            
+        
+
+        rectangle_d7c6f9cd6ca43cb738eba0c8b0fddabe.bindPopup(popup_1b24066ffb9be0062f7cdf7b59ab5a6d)
+        ;
+
+        
+    
+    
+            var rectangle_895e8bd8b4833b259e24ef6725045a2c = L.rectangle(
+                [[26.32, 80.29999999999998], [26.340000000000003, 80.32]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11226737747015626, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_56a0ca4d126367a90bf5519004c23ad5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b82689a21d7c6c14588843347dd4c053 = $(`<div id="html_b82689a21d7c6c14588843347dd4c053" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 11.0 km</div>`)[0];
+                popup_56a0ca4d126367a90bf5519004c23ad5.setContent(html_b82689a21d7c6c14588843347dd4c053);
+            
+        
+
+        rectangle_895e8bd8b4833b259e24ef6725045a2c.bindPopup(popup_56a0ca4d126367a90bf5519004c23ad5)
+        ;
+
+        
+    
+    
+            var rectangle_884dcefc8cff21222d4502db1522558d = L.rectangle(
+                [[26.32, 80.31999999999998], [26.340000000000003, 80.33999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1242515632610937, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_4bd7f2d86da595b438f58d096d1838ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_63cd96ff9cd803024f625108f1e5119e = $(`<div id="html_63cd96ff9cd803024f625108f1e5119e" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 4<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 10.9 km</div>`)[0];
+                popup_4bd7f2d86da595b438f58d096d1838ca.setContent(html_63cd96ff9cd803024f625108f1e5119e);
+            
+        
+
+        rectangle_884dcefc8cff21222d4502db1522558d.bindPopup(popup_4bd7f2d86da595b438f58d096d1838ca)
+        ;
+
+        
+    
+    
+            var rectangle_96cc2e52491df6235391f5457f54d2b9 = L.rectangle(
+                [[26.32, 80.33999999999997], [26.340000000000003, 80.35999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12476736042266107, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_bbfecc1d5a71a56951c031ed3cf47a01 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_72ac2c4d122df78540a443f9e5b911bf = $(`<div id="html_72ac2c4d122df78540a443f9e5b911bf" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 4<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 11.1 km</div>`)[0];
+                popup_bbfecc1d5a71a56951c031ed3cf47a01.setContent(html_72ac2c4d122df78540a443f9e5b911bf);
+            
+        
+
+        rectangle_96cc2e52491df6235391f5457f54d2b9.bindPopup(popup_bbfecc1d5a71a56951c031ed3cf47a01)
+        ;
+
+        
+    
+    
+            var rectangle_c2a94d9153f050f53fb758881757ec25 = L.rectangle(
+                [[26.32, 80.35999999999997], [26.340000000000003, 80.37999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11301735058564814, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_013e177286d888ccdea2f63576954c5c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0cc0e3e957f39fde85587dbeb8514aa0 = $(`<div id="html_0cc0e3e957f39fde85587dbeb8514aa0" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 11.7 km</div>`)[0];
+                popup_013e177286d888ccdea2f63576954c5c.setContent(html_0cc0e3e957f39fde85587dbeb8514aa0);
+            
+        
+
+        rectangle_c2a94d9153f050f53fb758881757ec25.bindPopup(popup_013e177286d888ccdea2f63576954c5c)
+        ;
+
+        
+    
+    
+            var rectangle_aef0ab266b3508a1bd005000af0d1b4b = L.rectangle(
+                [[26.32, 80.37999999999997], [26.340000000000003, 80.39999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11397577268816399, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_1e817f6b006912f808f548cf858ce03d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c4b45d4d69f9e21538f42a757fc6ab8d = $(`<div id="html_c4b45d4d69f9e21538f42a757fc6ab8d" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 12.6 km</div>`)[0];
+                popup_1e817f6b006912f808f548cf858ce03d.setContent(html_c4b45d4d69f9e21538f42a757fc6ab8d);
+            
+        
+
+        rectangle_aef0ab266b3508a1bd005000af0d1b4b.bindPopup(popup_1e817f6b006912f808f548cf858ce03d)
+        ;
+
+        
+    
+    
+            var rectangle_9a34337f8c1f12cc06ee45bfba208dd9 = L.rectangle(
+                [[26.32, 80.43999999999996], [26.340000000000003, 80.45999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10910472668077129, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_843890c5e8dcbd2b44bcdb07662a25b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_096feeee86033b785fa42bdc1ba64aea = $(`<div id="html_096feeee86033b785fa42bdc1ba64aea" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 16.4 km</div>`)[0];
+                popup_843890c5e8dcbd2b44bcdb07662a25b7.setContent(html_096feeee86033b785fa42bdc1ba64aea);
+            
+        
+
+        rectangle_9a34337f8c1f12cc06ee45bfba208dd9.bindPopup(popup_843890c5e8dcbd2b44bcdb07662a25b7)
+        ;
+
+        
+    
+    
+            var rectangle_d3f0f157e47ff904b8b96cff6c25522b = L.rectangle(
+                [[26.32, 80.45999999999995], [26.340000000000003, 80.47999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1796547247825292, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_734f76d9606382e31c45b073674d2aa8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b6f0684bb75730e06ce60d6ad6b4a858 = $(`<div id="html_b6f0684bb75730e06ce60d6ad6b4a858" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 3<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 17.9 km</div>`)[0];
+                popup_734f76d9606382e31c45b073674d2aa8.setContent(html_b6f0684bb75730e06ce60d6ad6b4a858);
+            
+        
+
+        rectangle_d3f0f157e47ff904b8b96cff6c25522b.bindPopup(popup_734f76d9606382e31c45b073674d2aa8)
+        ;
+
+        
+    
+    
+            var rectangle_992477124c564f482d3ac05eeaca0f0b = L.rectangle(
+                [[26.32, 80.47999999999995], [26.340000000000003, 80.49999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12170944796775697, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_93af993ec15307cf985b52dee16f0ebb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_281336392ea8f7edbaf877a93a8cda2d = $(`<div id="html_281336392ea8f7edbaf877a93a8cda2d" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 19.5 km</div>`)[0];
+                popup_93af993ec15307cf985b52dee16f0ebb.setContent(html_281336392ea8f7edbaf877a93a8cda2d);
+            
+        
+
+        rectangle_992477124c564f482d3ac05eeaca0f0b.bindPopup(popup_93af993ec15307cf985b52dee16f0ebb)
+        ;
+
+        
+    
+    
+            var rectangle_22898297cfce4af21b95d772da369054 = L.rectangle(
+                [[26.34, 80.22], [26.360000000000003, 80.24000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10721628721012777, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_b2092d5cfc9bbbde56c6c21ff0b0d6ed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2d3a1441d97ac28b0e6a060fc8d80cbc = $(`<div id="html_2d3a1441d97ac28b0e6a060fc8d80cbc" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 13.0 km</div>`)[0];
+                popup_b2092d5cfc9bbbde56c6c21ff0b0d6ed.setContent(html_2d3a1441d97ac28b0e6a060fc8d80cbc);
+            
+        
+
+        rectangle_22898297cfce4af21b95d772da369054.bindPopup(popup_b2092d5cfc9bbbde56c6c21ff0b0d6ed)
+        ;
+
+        
+    
+    
+            var rectangle_9c142eff151c10836a6660fe79cbf5a6 = L.rectangle(
+                [[26.34, 80.24], [26.360000000000003, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10643739542427302, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_7112b4f1eaba4a13c927f78510f91a99 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_33258efc55d8f377e2390ac5fae80e9c = $(`<div id="html_33258efc55d8f377e2390ac5fae80e9c" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 11.6 km</div>`)[0];
+                popup_7112b4f1eaba4a13c927f78510f91a99.setContent(html_33258efc55d8f377e2390ac5fae80e9c);
+            
+        
+
+        rectangle_9c142eff151c10836a6660fe79cbf5a6.bindPopup(popup_7112b4f1eaba4a13c927f78510f91a99)
+        ;
+
+        
+    
+    
+            var rectangle_f63749a5a6351f4d14099df4f6aa8839 = L.rectangle(
+                [[26.34, 80.25999999999999], [26.360000000000003, 80.28]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1115322513669808, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_2aa3ef781731a9e387b0f1b3dda3d5c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fc561c3263d6f92fca10ac7e71b06721 = $(`<div id="html_fc561c3263d6f92fca10ac7e71b06721" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 10.4 km</div>`)[0];
+                popup_2aa3ef781731a9e387b0f1b3dda3d5c6.setContent(html_fc561c3263d6f92fca10ac7e71b06721);
+            
+        
+
+        rectangle_f63749a5a6351f4d14099df4f6aa8839.bindPopup(popup_2aa3ef781731a9e387b0f1b3dda3d5c6)
+        ;
+
+        
+    
+    
+            var rectangle_1cfd0795dd92857e55c9d5d8db4d0b22 = L.rectangle(
+                [[26.34, 80.27999999999999], [26.360000000000003, 80.3]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.15243971562386938, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_e2fd4305b6a84d64b23f202da0c40f14 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_09cc4da13651a049c2eeb367b4663268 = $(`<div id="html_09cc4da13651a049c2eeb367b4663268" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 7<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 9.4 km</div>`)[0];
+                popup_e2fd4305b6a84d64b23f202da0c40f14.setContent(html_09cc4da13651a049c2eeb367b4663268);
+            
+        
+
+        rectangle_1cfd0795dd92857e55c9d5d8db4d0b22.bindPopup(popup_e2fd4305b6a84d64b23f202da0c40f14)
+        ;
+
+        
+    
+    
+            var rectangle_3e5ddf225903cead625af1cdd4f00a7c = L.rectangle(
+                [[26.34, 80.29999999999998], [26.360000000000003, 80.32]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.14918653972012758, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_58f54dfc7f4e519a360e69753b24a59b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b0474301fdb8002ec94779116324fb9 = $(`<div id="html_1b0474301fdb8002ec94779116324fb9" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 7<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 8.9 km</div>`)[0];
+                popup_58f54dfc7f4e519a360e69753b24a59b.setContent(html_1b0474301fdb8002ec94779116324fb9);
+            
+        
+
+        rectangle_3e5ddf225903cead625af1cdd4f00a7c.bindPopup(popup_58f54dfc7f4e519a360e69753b24a59b)
+        ;
+
+        
+    
+    
+            var rectangle_1ab91cbf49081a7fedfb0e9363421562 = L.rectangle(
+                [[26.34, 80.31999999999998], [26.360000000000003, 80.33999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12415055012087181, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_4833490c563d705d0c2f5d620323144b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c7e0e56f1d3491b364addee55717501e = $(`<div id="html_c7e0e56f1d3491b364addee55717501e" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 6<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 8.7 km</div>`)[0];
+                popup_4833490c563d705d0c2f5d620323144b.setContent(html_c7e0e56f1d3491b364addee55717501e);
+            
+        
+
+        rectangle_1ab91cbf49081a7fedfb0e9363421562.bindPopup(popup_4833490c563d705d0c2f5d620323144b)
+        ;
+
+        
+    
+    
+            var rectangle_0c469c5144202e9fef4ebfa9a5d16686 = L.rectangle(
+                [[26.34, 80.33999999999997], [26.360000000000003, 80.35999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11497287214776745, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_e5d068a0d50ed77348ddb866b6f6f2f4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_24f4fb1b830567787501bc974d42eb21 = $(`<div id="html_24f4fb1b830567787501bc974d42eb21" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 3<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 9.0 km</div>`)[0];
+                popup_e5d068a0d50ed77348ddb866b6f6f2f4.setContent(html_24f4fb1b830567787501bc974d42eb21);
+            
+        
+
+        rectangle_0c469c5144202e9fef4ebfa9a5d16686.bindPopup(popup_e5d068a0d50ed77348ddb866b6f6f2f4)
+        ;
+
+        
+    
+    
+            var rectangle_cb2785a616374ffa187dc73c9d434dd1 = L.rectangle(
+                [[26.34, 80.35999999999997], [26.360000000000003, 80.37999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10537886931835785, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_cfe741b0f0d756902b1b888d68c64900 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_23b547a448b4fc2dd526ed55cc4bf696 = $(`<div id="html_23b547a448b4fc2dd526ed55cc4bf696" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 9.7 km</div>`)[0];
+                popup_cfe741b0f0d756902b1b888d68c64900.setContent(html_23b547a448b4fc2dd526ed55cc4bf696);
+            
+        
+
+        rectangle_cb2785a616374ffa187dc73c9d434dd1.bindPopup(popup_cfe741b0f0d756902b1b888d68c64900)
+        ;
+
+        
+    
+    
+            var rectangle_677261018be4bef45496050a2780165d = L.rectangle(
+                [[26.34, 80.37999999999997], [26.360000000000003, 80.39999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11189919350091937, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_bf66bfd1d32219f53ad5ac6723588515 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2055fa09840372b25867580ed53987ff = $(`<div id="html_2055fa09840372b25867580ed53987ff" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 10.7 km</div>`)[0];
+                popup_bf66bfd1d32219f53ad5ac6723588515.setContent(html_2055fa09840372b25867580ed53987ff);
+            
+        
+
+        rectangle_677261018be4bef45496050a2780165d.bindPopup(popup_bf66bfd1d32219f53ad5ac6723588515)
+        ;
+
+        
+    
+    
+            var rectangle_a6c982454bbf112714a8f5f2941492cb = L.rectangle(
+                [[26.34, 80.39999999999996], [26.360000000000003, 80.41999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10665627933925165, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_a62c8532dcda71c42350c1ec25ae3497 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ead63ee0290f554e09f5ecba318c2cc9 = $(`<div id="html_ead63ee0290f554e09f5ecba318c2cc9" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 12.0 km</div>`)[0];
+                popup_a62c8532dcda71c42350c1ec25ae3497.setContent(html_ead63ee0290f554e09f5ecba318c2cc9);
+            
+        
+
+        rectangle_a6c982454bbf112714a8f5f2941492cb.bindPopup(popup_a62c8532dcda71c42350c1ec25ae3497)
+        ;
+
+        
+    
+    
+            var rectangle_c615487820b5ed447c3386fba34a1675 = L.rectangle(
+                [[26.34, 80.43999999999996], [26.360000000000003, 80.45999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.14166875968281278, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_ae6193c91bbc795938b152ba13df5262 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da17e6c52d08d44c84aeb0d2260670df = $(`<div id="html_da17e6c52d08d44c84aeb0d2260670df" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 15.0 km</div>`)[0];
+                popup_ae6193c91bbc795938b152ba13df5262.setContent(html_da17e6c52d08d44c84aeb0d2260670df);
+            
+        
+
+        rectangle_c615487820b5ed447c3386fba34a1675.bindPopup(popup_ae6193c91bbc795938b152ba13df5262)
+        ;
+
+        
+    
+    
+            var rectangle_430f7adce25f75abfc0e2e75ce68bc5d = L.rectangle(
+                [[26.34, 80.45999999999995], [26.360000000000003, 80.47999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11851360957664434, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_8be52b16fcab17969dad9086abf76603 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16b81ad4c1ca4ce53e2bc0c2d42cb3ea = $(`<div id="html_16b81ad4c1ca4ce53e2bc0c2d42cb3ea" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 16.7 km</div>`)[0];
+                popup_8be52b16fcab17969dad9086abf76603.setContent(html_16b81ad4c1ca4ce53e2bc0c2d42cb3ea);
+            
+        
+
+        rectangle_430f7adce25f75abfc0e2e75ce68bc5d.bindPopup(popup_8be52b16fcab17969dad9086abf76603)
+        ;
+
+        
+    
+    
+            var rectangle_1b9aafbb9f03ed2f6231b938f4533a79 = L.rectangle(
+                [[26.36, 80.27999999999999], [26.380000000000003, 80.3]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12068292512440124, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_180243da5f2a1a183ac72376a4b131c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_27c57ed8f96530f70437d20d62d47c9e = $(`<div id="html_27c57ed8f96530f70437d20d62d47c9e" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 6<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 7.4 km</div>`)[0];
+                popup_180243da5f2a1a183ac72376a4b131c1.setContent(html_27c57ed8f96530f70437d20d62d47c9e);
+            
+        
+
+        rectangle_1b9aafbb9f03ed2f6231b938f4533a79.bindPopup(popup_180243da5f2a1a183ac72376a4b131c1)
+        ;
+
+        
+    
+    
+            var rectangle_96814c01145f4e642ec5de8ffb407044 = L.rectangle(
+                [[26.36, 80.29999999999998], [26.380000000000003, 80.32]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1371569621371469, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_8fc1d5cfcbd931bf45d0674bcea591a9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a2725a7c244de370b1465378b822b0ec = $(`<div id="html_a2725a7c244de370b1465378b822b0ec" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 8<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 6.7 km</div>`)[0];
+                popup_8fc1d5cfcbd931bf45d0674bcea591a9.setContent(html_a2725a7c244de370b1465378b822b0ec);
+            
+        
+
+        rectangle_96814c01145f4e642ec5de8ffb407044.bindPopup(popup_8fc1d5cfcbd931bf45d0674bcea591a9)
+        ;
+
+        
+    
+    
+            var rectangle_520ef9c7422505ea20ec130dff10de28 = L.rectangle(
+                [[26.36, 80.31999999999998], [26.380000000000003, 80.33999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11798854001213242, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_151abfdd7aa6d0d2c978f17c19a10556 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a34136a47f2e0db02a24413ab25be2e3 = $(`<div id="html_a34136a47f2e0db02a24413ab25be2e3" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 5<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 6.5 km</div>`)[0];
+                popup_151abfdd7aa6d0d2c978f17c19a10556.setContent(html_a34136a47f2e0db02a24413ab25be2e3);
+            
+        
+
+        rectangle_520ef9c7422505ea20ec130dff10de28.bindPopup(popup_151abfdd7aa6d0d2c978f17c19a10556)
+        ;
+
+        
+    
+    
+            var rectangle_d20366ff11eb73bfb7a4d655b8d74e5d = L.rectangle(
+                [[26.36, 80.33999999999997], [26.380000000000003, 80.35999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10381085938108363, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_0f197caf9b874d9ccccab580788b5ad1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_24287f1c209ef4f2336af3f620165ac0 = $(`<div id="html_24287f1c209ef4f2336af3f620165ac0" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 6.9 km</div>`)[0];
+                popup_0f197caf9b874d9ccccab580788b5ad1.setContent(html_24287f1c209ef4f2336af3f620165ac0);
+            
+        
+
+        rectangle_d20366ff11eb73bfb7a4d655b8d74e5d.bindPopup(popup_0f197caf9b874d9ccccab580788b5ad1)
+        ;
+
+        
+    
+    
+            var rectangle_708c7622447ea6f55fd88eded8877593 = L.rectangle(
+                [[26.36, 80.37999999999997], [26.380000000000003, 80.39999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10500070669269967, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_202c3e409eacbfb42acd06b35f7627b8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_462a4e5a611e679d37cd0b0586bf900a = $(`<div id="html_462a4e5a611e679d37cd0b0586bf900a" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 9.0 km</div>`)[0];
+                popup_202c3e409eacbfb42acd06b35f7627b8.setContent(html_462a4e5a611e679d37cd0b0586bf900a);
+            
+        
+
+        rectangle_708c7622447ea6f55fd88eded8877593.bindPopup(popup_202c3e409eacbfb42acd06b35f7627b8)
+        ;
+
+        
+    
+    
+            var rectangle_2c3ddaebd50aba675200edcc4c5f3de5 = L.rectangle(
+                [[26.36, 80.41999999999996], [26.380000000000003, 80.43999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1672752948448895, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_e1c6c508353de5157acebe1bdb0ce714 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_920b7d2cf7c8b98c55e415c147b7d372 = $(`<div id="html_920b7d2cf7c8b98c55e415c147b7d372" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 1<br>Nearest active monitor: 12.1 km</div>`)[0];
+                popup_e1c6c508353de5157acebe1bdb0ce714.setContent(html_920b7d2cf7c8b98c55e415c147b7d372);
+            
+        
+
+        rectangle_2c3ddaebd50aba675200edcc4c5f3de5.bindPopup(popup_e1c6c508353de5157acebe1bdb0ce714)
+        ;
+
+        
+    
+    
+            var rectangle_87f90795a11599f7b3daa22d77ddc27e = L.rectangle(
+                [[26.36, 80.45999999999995], [26.380000000000003, 80.47999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1086764281727658, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_57e18e80f81a0e0394d47fdd9c3aac98 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4c60e08f9dad11decd34716276a0ae19 = $(`<div id="html_4c60e08f9dad11decd34716276a0ae19" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 15.6 km</div>`)[0];
+                popup_57e18e80f81a0e0394d47fdd9c3aac98.setContent(html_4c60e08f9dad11decd34716276a0ae19);
+            
+        
+
+        rectangle_87f90795a11599f7b3daa22d77ddc27e.bindPopup(popup_57e18e80f81a0e0394d47fdd9c3aac98)
+        ;
+
+        
+    
+    
+            var rectangle_3dc1c79486a1c2ef4f4e7e0e7f12c471 = L.rectangle(
+                [[26.38, 80.24], [26.400000000000002, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10486793905474595, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_6d5e57d853f828248e0a650e71faa309 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_270e814f64887b9ce816ed96304409a3 = $(`<div id="html_270e814f64887b9ce816ed96304409a3" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 8.8 km</div>`)[0];
+                popup_6d5e57d853f828248e0a650e71faa309.setContent(html_270e814f64887b9ce816ed96304409a3);
+            
+        
+
+        rectangle_3dc1c79486a1c2ef4f4e7e0e7f12c471.bindPopup(popup_6d5e57d853f828248e0a650e71faa309)
+        ;
+
+        
+    
+    
+            var rectangle_1434f55caf0f1e9f47677a4764d4b9ca = L.rectangle(
+                [[26.38, 80.27999999999999], [26.400000000000002, 80.3]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10833334615053804, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_65f6b6a17b271e77c8d48077e0c95fd0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5dd7c688dccebdadac4156499f682192 = $(`<div id="html_5dd7c688dccebdadac4156499f682192" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 5.6 km</div>`)[0];
+                popup_65f6b6a17b271e77c8d48077e0c95fd0.setContent(html_5dd7c688dccebdadac4156499f682192);
+            
+        
+
+        rectangle_1434f55caf0f1e9f47677a4764d4b9ca.bindPopup(popup_65f6b6a17b271e77c8d48077e0c95fd0)
+        ;
+
+        
+    
+    
+            var rectangle_0c94916e6684e35f184342f69f46936e = L.rectangle(
+                [[26.38, 80.29999999999998], [26.400000000000002, 80.32]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11694679500033331, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_03fa837525950a9e0302b4991e1789c9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_73f3772ee726f99b9cea74c4af33c371 = $(`<div id="html_73f3772ee726f99b9cea74c4af33c371" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 4.6 km</div>`)[0];
+                popup_03fa837525950a9e0302b4991e1789c9.setContent(html_73f3772ee726f99b9cea74c4af33c371);
+            
+        
+
+        rectangle_0c94916e6684e35f184342f69f46936e.bindPopup(popup_03fa837525950a9e0302b4991e1789c9)
+        ;
+
+        
+    
+    
+            var rectangle_6b5ea2df14389a89df6cc5145a41d843 = L.rectangle(
+                [[26.38, 80.31999999999998], [26.400000000000002, 80.33999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1023662766349717, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_53795bdc3a76a52fcb3c91781d32e8b2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4d1ae171c36178fc23553e41b07c6f4a = $(`<div id="html_4d1ae171c36178fc23553e41b07c6f4a" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 4.3 km</div>`)[0];
+                popup_53795bdc3a76a52fcb3c91781d32e8b2.setContent(html_4d1ae171c36178fc23553e41b07c6f4a);
+            
+        
+
+        rectangle_6b5ea2df14389a89df6cc5145a41d843.bindPopup(popup_53795bdc3a76a52fcb3c91781d32e8b2)
+        ;
+
+        
+    
+    
+            var rectangle_b20f7300017a34af8f1cf34cc90c1f15 = L.rectangle(
+                [[26.38, 80.39999999999996], [26.400000000000002, 80.41999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12576860603460527, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_521a0e01700225d6a16e9a7a3bf6053b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_af6fab826101d7ef1df291abdbd4860d = $(`<div id="html_af6fab826101d7ef1df291abdbd4860d" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 9.3 km</div>`)[0];
+                popup_521a0e01700225d6a16e9a7a3bf6053b.setContent(html_af6fab826101d7ef1df291abdbd4860d);
+            
+        
+
+        rectangle_b20f7300017a34af8f1cf34cc90c1f15.bindPopup(popup_521a0e01700225d6a16e9a7a3bf6053b)
+        ;
+
+        
+    
+    
+            var rectangle_926c528477ecb4f85a699f9dc0a12bae = L.rectangle(
+                [[26.4, 80.24], [26.42, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10440324248420937, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_97ab5bc2d96c04184112be9a635f9aa5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_82f4557dcee39460b4b1f00e9784893f = $(`<div id="html_82f4557dcee39460b4b1f00e9784893f" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 7.9 km</div>`)[0];
+                popup_97ab5bc2d96c04184112be9a635f9aa5.setContent(html_82f4557dcee39460b4b1f00e9784893f);
+            
+        
+
+        rectangle_926c528477ecb4f85a699f9dc0a12bae.bindPopup(popup_97ab5bc2d96c04184112be9a635f9aa5)
+        ;
+
+        
+    
+    
+            var rectangle_8838347c72d78d0ffe2f354f0178a218 = L.rectangle(
+                [[26.4, 80.29999999999998], [26.42, 80.32]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12939079748206955, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_d53db28599264956106228e1992ff03c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_db5c7d681518e159a10b72a7f71e6268 = $(`<div id="html_db5c7d681518e159a10b72a7f71e6268" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 3<br>Nearest active monitor: 2.6 km</div>`)[0];
+                popup_d53db28599264956106228e1992ff03c.setContent(html_db5c7d681518e159a10b72a7f71e6268);
+            
+        
+
+        rectangle_8838347c72d78d0ffe2f354f0178a218.bindPopup(popup_d53db28599264956106228e1992ff03c)
+        ;
+
+        
+    
+    
+            var rectangle_7ebd68a5eac5edb751e368d1d05070ed = L.rectangle(
+                [[26.4, 80.31999999999998], [26.42, 80.33999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1341690593343193, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_86eeeb99c445e095739ada7c6bdb355a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3d76b517715926ebac319bb3e0455e48 = $(`<div id="html_3d76b517715926ebac319bb3e0455e48" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 7<br>Nearest active monitor: 2.1 km</div>`)[0];
+                popup_86eeeb99c445e095739ada7c6bdb355a.setContent(html_3d76b517715926ebac319bb3e0455e48);
+            
+        
+
+        rectangle_7ebd68a5eac5edb751e368d1d05070ed.bindPopup(popup_86eeeb99c445e095739ada7c6bdb355a)
+        ;
+
+        
+    
+    
+            var rectangle_03e2eee7cacc43d958c48a24ef20cadc = L.rectangle(
+                [[26.4, 80.33999999999997], [26.42, 80.35999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10847835812414046, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_08ddd04cb2f85f487e592cde1942e35f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_17c2b485784ccce11d524eb826709ee8 = $(`<div id="html_17c2b485784ccce11d524eb826709ee8" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 3.1 km</div>`)[0];
+                popup_08ddd04cb2f85f487e592cde1942e35f.setContent(html_17c2b485784ccce11d524eb826709ee8);
+            
+        
+
+        rectangle_03e2eee7cacc43d958c48a24ef20cadc.bindPopup(popup_08ddd04cb2f85f487e592cde1942e35f)
+        ;
+
+        
+    
+    
+            var rectangle_ae76f5192dab95f3fdedf2a635291621 = L.rectangle(
+                [[26.4, 80.37999999999997], [26.42, 80.39999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.13654101708409766, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_9d466ccdcc1009327fe8a14b88fa714c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_43d19e64c040bb9582e469adac4dc430 = $(`<div id="html_43d19e64c040bb9582e469adac4dc430" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 1<br>Nearest active monitor: 6.6 km</div>`)[0];
+                popup_9d466ccdcc1009327fe8a14b88fa714c.setContent(html_43d19e64c040bb9582e469adac4dc430);
+            
+        
+
+        rectangle_ae76f5192dab95f3fdedf2a635291621.bindPopup(popup_9d466ccdcc1009327fe8a14b88fa714c)
+        ;
+
+        
+    
+    
+            var rectangle_3d62bd2d218f172e864d3038ce9f6238 = L.rectangle(
+                [[26.419999999999998, 80.24], [26.44, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.107095083784013, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_6b0c963e9873d23a77a5fe89d0fda238 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bd8c6442468d060cae02cd5ae7c16ef4 = $(`<div id="html_bd8c6442468d060cae02cd5ae7c16ef4" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 7.7 km</div>`)[0];
+                popup_6b0c963e9873d23a77a5fe89d0fda238.setContent(html_bd8c6442468d060cae02cd5ae7c16ef4);
+            
+        
+
+        rectangle_3d62bd2d218f172e864d3038ce9f6238.bindPopup(popup_6b0c963e9873d23a77a5fe89d0fda238)
+        ;
+
+        
+    
+    
+            var rectangle_fed20a7575beba8794ed1fed7c217093 = L.rectangle(
+                [[26.419999999999998, 80.25999999999999], [26.44, 80.28]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1157654412020574, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_1fc6c6238fb54a6e37068196a5e59f58 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_96f23d242be8468c85e7289913d5ec90 = $(`<div id="html_96f23d242be8468c85e7289913d5ec90" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 5.7 km</div>`)[0];
+                popup_1fc6c6238fb54a6e37068196a5e59f58.setContent(html_96f23d242be8468c85e7289913d5ec90);
+            
+        
+
+        rectangle_fed20a7575beba8794ed1fed7c217093.bindPopup(popup_1fc6c6238fb54a6e37068196a5e59f58)
+        ;
+
+        
+    
+    
+            var rectangle_98bb1f7d84df75e01e86e863b14bf76e = L.rectangle(
+                [[26.419999999999998, 80.27999999999999], [26.44, 80.3]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11024811951258788, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_53aae5baba38f47cf4fe404ba66a38a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aeab384e50a49e67ad486cac8c4b5ffb = $(`<div id="html_aeab384e50a49e67ad486cac8c4b5ffb" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 3.7 km</div>`)[0];
+                popup_53aae5baba38f47cf4fe404ba66a38a0.setContent(html_aeab384e50a49e67ad486cac8c4b5ffb);
+            
+        
+
+        rectangle_98bb1f7d84df75e01e86e863b14bf76e.bindPopup(popup_53aae5baba38f47cf4fe404ba66a38a0)
+        ;
+
+        
+    
+    
+            var rectangle_00c2d3126800d939168e6476f1877fa8 = L.rectangle(
+                [[26.419999999999998, 80.29999999999998], [26.44, 80.32]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12845188161030477, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_9ea1d03193bc50f8d6b866a923c69415 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_71069f249333d80502a84d280b44f101 = $(`<div id="html_71069f249333d80502a84d280b44f101" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 8<br>Nearest active monitor: 1.7 km</div>`)[0];
+                popup_9ea1d03193bc50f8d6b866a923c69415.setContent(html_71069f249333d80502a84d280b44f101);
+            
+        
+
+        rectangle_00c2d3126800d939168e6476f1877fa8.bindPopup(popup_9ea1d03193bc50f8d6b866a923c69415)
+        ;
+
+        
+    
+    
+            var rectangle_368be9b2f2fefe22c583e86fb236d921 = L.rectangle(
+                [[26.419999999999998, 80.31999999999998], [26.44, 80.33999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.105806085200608, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_b65916f26031943bdc1e78a7f135d301 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9fbe576c3b5e2bba587a79ebe02efcc4 = $(`<div id="html_9fbe576c3b5e2bba587a79ebe02efcc4" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 9<br>Nearest active monitor: 0.3 km</div>`)[0];
+                popup_b65916f26031943bdc1e78a7f135d301.setContent(html_9fbe576c3b5e2bba587a79ebe02efcc4);
+            
+        
+
+        rectangle_368be9b2f2fefe22c583e86fb236d921.bindPopup(popup_b65916f26031943bdc1e78a7f135d301)
+        ;
+
+        
+    
+    
+            var rectangle_3787e0b5bb349738f90af491b1da01eb = L.rectangle(
+                [[26.419999999999998, 80.33999999999997], [26.44, 80.35999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10423603807174046, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_47365c3cc58efcbc0723eb5362ec515c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d2886091ad74d607b93e470bb0366225 = $(`<div id="html_d2886091ad74d607b93e470bb0366225" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 1<br>Nearest active monitor: 2.3 km</div>`)[0];
+                popup_47365c3cc58efcbc0723eb5362ec515c.setContent(html_d2886091ad74d607b93e470bb0366225);
+            
+        
+
+        rectangle_3787e0b5bb349738f90af491b1da01eb.bindPopup(popup_47365c3cc58efcbc0723eb5362ec515c)
+        ;
+
+        
+    
+    
+            var rectangle_eddecbb0ea151f5a35affaf91bb30fa9 = L.rectangle(
+                [[26.419999999999998, 80.35999999999997], [26.44, 80.37999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10791059158530444, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_a9ac10d4582afd6c8aa4eb0b4ff864b4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_acd079b816d9591bdf602e34d09b06d6 = $(`<div id="html_acd079b816d9591bdf602e34d09b06d6" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 1<br>Nearest active monitor: 4.3 km</div>`)[0];
+                popup_a9ac10d4582afd6c8aa4eb0b4ff864b4.setContent(html_acd079b816d9591bdf602e34d09b06d6);
+            
+        
+
+        rectangle_eddecbb0ea151f5a35affaf91bb30fa9.bindPopup(popup_a9ac10d4582afd6c8aa4eb0b4ff864b4)
+        ;
+
+        
+    
+    
+            var rectangle_f3154b944997a04370a54bce534b747f = L.rectangle(
+                [[26.419999999999998, 80.39999999999996], [26.44, 80.41999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12290442281664421, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_b3fe549b79f5008da819df2573e76c25 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bb465d4cd4f47011250c8814bfa4e9af = $(`<div id="html_bb465d4cd4f47011250c8814bfa4e9af" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 8.2 km</div>`)[0];
+                popup_b3fe549b79f5008da819df2573e76c25.setContent(html_bb465d4cd4f47011250c8814bfa4e9af);
+            
+        
+
+        rectangle_f3154b944997a04370a54bce534b747f.bindPopup(popup_b3fe549b79f5008da819df2573e76c25)
+        ;
+
+        
+    
+    
+            var rectangle_28043e3e7b5e56f63878a2f45a20036d = L.rectangle(
+                [[26.439999999999998, 80.2], [26.46, 80.22000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.13722852457376306, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_a777d7cea9534c551d7662591e3cc29b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81706e4bde5d8ea1efc5f10360995001 = $(`<div id="html_81706e4bde5d8ea1efc5f10360995001" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 1<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 7.7 km</div>`)[0];
+                popup_a777d7cea9534c551d7662591e3cc29b.setContent(html_81706e4bde5d8ea1efc5f10360995001);
+            
+        
+
+        rectangle_28043e3e7b5e56f63878a2f45a20036d.bindPopup(popup_a777d7cea9534c551d7662591e3cc29b)
+        ;
+
+        
+    
+    
+            var rectangle_a485677729abe9e749414c56913d27f0 = L.rectangle(
+                [[26.439999999999998, 80.22], [26.46, 80.24000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1423771261789729, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_9ab1d54a62f7cdb440f34b7c885ffee4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a6fbe009f2539d4184089280260febd5 = $(`<div id="html_a6fbe009f2539d4184089280260febd5" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 3<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 6.9 km</div>`)[0];
+                popup_9ab1d54a62f7cdb440f34b7c885ffee4.setContent(html_a6fbe009f2539d4184089280260febd5);
+            
+        
+
+        rectangle_a485677729abe9e749414c56913d27f0.bindPopup(popup_9ab1d54a62f7cdb440f34b7c885ffee4)
+        ;
+
+        
+    
+    
+            var rectangle_bbdb6f57bdc9b339e07334f9141eecd9 = L.rectangle(
+                [[26.439999999999998, 80.24], [26.46, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.17394450789587723, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_e84d486829a651ccc73cca7741e482c0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_978fa5c6d5f0160b33a03be39c640677 = $(`<div id="html_978fa5c6d5f0160b33a03be39c640677" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 7<br>Major road within 1 km: yes<br>Schools within 2 km: 1<br>Nearest active monitor: 6.7 km</div>`)[0];
+                popup_e84d486829a651ccc73cca7741e482c0.setContent(html_978fa5c6d5f0160b33a03be39c640677);
+            
+        
+
+        rectangle_bbdb6f57bdc9b339e07334f9141eecd9.bindPopup(popup_e84d486829a651ccc73cca7741e482c0)
+        ;
+
+        
+    
+    
+            var rectangle_1ce0aeb77af26eef3c66f2eb25653b63 = L.rectangle(
+                [[26.439999999999998, 80.25999999999999], [26.46, 80.28]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.13182372861239267, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_680689aed047b92c971fbe471ff30717 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dd92f9a82ef8de4b2c30e5af76d7126a = $(`<div id="html_dd92f9a82ef8de4b2c30e5af76d7126a" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 7<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 5.7 km</div>`)[0];
+                popup_680689aed047b92c971fbe471ff30717.setContent(html_dd92f9a82ef8de4b2c30e5af76d7126a);
+            
+        
+
+        rectangle_1ce0aeb77af26eef3c66f2eb25653b63.bindPopup(popup_680689aed047b92c971fbe471ff30717)
+        ;
+
+        
+    
+    
+            var rectangle_fce0e9a5b852a0f722f41cf204c641e5 = L.rectangle(
+                [[26.439999999999998, 80.27999999999999], [26.46, 80.3]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11105221009417245, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_80f1f142808bcd59929e6aeb3fbaabb8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_77169513c7dadb8432e096d31755c14e = $(`<div id="html_77169513c7dadb8432e096d31755c14e" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 5<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 4.0 km</div>`)[0];
+                popup_80f1f142808bcd59929e6aeb3fbaabb8.setContent(html_77169513c7dadb8432e096d31755c14e);
+            
+        
+
+        rectangle_fce0e9a5b852a0f722f41cf204c641e5.bindPopup(popup_80f1f142808bcd59929e6aeb3fbaabb8)
+        ;
+
+        
+    
+    
+            var rectangle_bfeca9adb5a08931ec2ee4bce3c5b8da = L.rectangle(
+                [[26.439999999999998, 80.29999999999998], [26.46, 80.32]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11443353142126503, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_3cce38574d751ce9d355a731825188b4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2d9d0299dadfa6f32930b1cb18cec291 = $(`<div id="html_2d9d0299dadfa6f32930b1cb18cec291" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 2<br>Major road within 1 km: no<br>Schools within 2 km: 2<br>Nearest active monitor: 2.6 km</div>`)[0];
+                popup_3cce38574d751ce9d355a731825188b4.setContent(html_2d9d0299dadfa6f32930b1cb18cec291);
+            
+        
+
+        rectangle_bfeca9adb5a08931ec2ee4bce3c5b8da.bindPopup(popup_3cce38574d751ce9d355a731825188b4)
+        ;
+
+        
+    
+    
+            var rectangle_3dd0d74dc5c908f6533ad05406aa2977 = L.rectangle(
+                [[26.439999999999998, 80.31999999999998], [26.46, 80.33999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11311159849417407, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_38b336f299982e3408b8b01dcac6eab7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aab6561b8ef6c07c818b1e5861925460 = $(`<div id="html_aab6561b8ef6c07c818b1e5861925460" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 1<br>Nearest active monitor: 2.4 km</div>`)[0];
+                popup_38b336f299982e3408b8b01dcac6eab7.setContent(html_aab6561b8ef6c07c818b1e5861925460);
+            
+        
+
+        rectangle_3dd0d74dc5c908f6533ad05406aa2977.bindPopup(popup_38b336f299982e3408b8b01dcac6eab7)
+        ;
+
+        
+    
+    
+            var rectangle_156b9c3f0caa0e7b8fd8d9f807fa7110 = L.rectangle(
+                [[26.439999999999998, 80.33999999999997], [26.46, 80.35999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10921526316343513, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_3897495abd195cd10140285b97ec65db = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3407629a1726c8d982a190902a4d4557 = $(`<div id="html_3407629a1726c8d982a190902a4d4557" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 3.3 km</div>`)[0];
+                popup_3897495abd195cd10140285b97ec65db.setContent(html_3407629a1726c8d982a190902a4d4557);
+            
+        
+
+        rectangle_156b9c3f0caa0e7b8fd8d9f807fa7110.bindPopup(popup_3897495abd195cd10140285b97ec65db)
+        ;
+
+        
+    
+    
+            var rectangle_097a1606fbff376d0de970315aecc980 = L.rectangle(
+                [[26.439999999999998, 80.39999999999996], [26.46, 80.41999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12385354349651423, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_7f58d9a77087ea4d789de2283a3d274c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0b095f6ab0dd04455b4424265ac0080f = $(`<div id="html_0b095f6ab0dd04455b4424265ac0080f" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 8.6 km</div>`)[0];
+                popup_7f58d9a77087ea4d789de2283a3d274c.setContent(html_0b095f6ab0dd04455b4424265ac0080f);
+            
+        
+
+        rectangle_097a1606fbff376d0de970315aecc980.bindPopup(popup_7f58d9a77087ea4d789de2283a3d274c)
+        ;
+
+        
+    
+    
+            var rectangle_17ff75553b419b1a37aeb6ecbe47bdc2 = L.rectangle(
+                [[26.439999999999998, 80.41999999999996], [26.46, 80.43999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.148656426783509, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_b5b8b381bc6734f7f80f11b316338f31 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f6ecf5b25e131e68a502fa3c2e306295 = $(`<div id="html_f6ecf5b25e131e68a502fa3c2e306295" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 2<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 10.5 km</div>`)[0];
+                popup_b5b8b381bc6734f7f80f11b316338f31.setContent(html_f6ecf5b25e131e68a502fa3c2e306295);
+            
+        
+
+        rectangle_17ff75553b419b1a37aeb6ecbe47bdc2.bindPopup(popup_b5b8b381bc6734f7f80f11b316338f31)
+        ;
+
+        
+    
+    
+            var rectangle_d74c9c482a5e68bfe8e6c70ff9f5186a = L.rectangle(
+                [[26.439999999999998, 80.43999999999996], [26.46, 80.45999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.13459100120310882, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_8552e7faea0cebeeaed3b7a335a90f56 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_39b01d2564cdfbc91dafca0abf58ef0a = $(`<div id="html_39b01d2564cdfbc91dafca0abf58ef0a" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 4<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 12.5 km</div>`)[0];
+                popup_8552e7faea0cebeeaed3b7a335a90f56.setContent(html_39b01d2564cdfbc91dafca0abf58ef0a);
+            
+        
+
+        rectangle_d74c9c482a5e68bfe8e6c70ff9f5186a.bindPopup(popup_8552e7faea0cebeeaed3b7a335a90f56)
+        ;
+
+        
+    
+    
+            var rectangle_8378c3608c6563e2ad9d52289b04a540 = L.rectangle(
+                [[26.459999999999997, 80.2], [26.48, 80.22000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10878461302511404, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_410ade844614417929d6aa7d786ffb18 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ef6ec11e82d2eaddd639ea598dcbdff9 = $(`<div id="html_ef6ec11e82d2eaddd639ea598dcbdff9" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 5.9 km</div>`)[0];
+                popup_410ade844614417929d6aa7d786ffb18.setContent(html_ef6ec11e82d2eaddd639ea598dcbdff9);
+            
+        
+
+        rectangle_8378c3608c6563e2ad9d52289b04a540.bindPopup(popup_410ade844614417929d6aa7d786ffb18)
+        ;
+
+        
+    
+    
+            var rectangle_18da09a1e10fc8387eb66ee0675f9504 = L.rectangle(
+                [[26.459999999999997, 80.22], [26.48, 80.24000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12691194648327822, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_16258d282e75bc8ff9771d878c69886e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8d2c7d824b9530675959b8df4f8148d1 = $(`<div id="html_8d2c7d824b9530675959b8df4f8148d1" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 3<br>Major road within 1 km: no<br>Schools within 2 km: 1<br>Nearest active monitor: 4.8 km</div>`)[0];
+                popup_16258d282e75bc8ff9771d878c69886e.setContent(html_8d2c7d824b9530675959b8df4f8148d1);
+            
+        
+
+        rectangle_18da09a1e10fc8387eb66ee0675f9504.bindPopup(popup_16258d282e75bc8ff9771d878c69886e)
+        ;
+
+        
+    
+    
+            var rectangle_d89b27703aaeaf1d30a7aee84b5bc016 = L.rectangle(
+                [[26.459999999999997, 80.24], [26.48, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1369588464187994, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_62ec0d023767e48cde9812c7dd480c2a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bffa318481fbc6f3a5a62a248d69b381 = $(`<div id="html_bffa318481fbc6f3a5a62a248d69b381" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 6<br>Major road within 1 km: no<br>Schools within 2 km: 2<br>Nearest active monitor: 4.4 km</div>`)[0];
+                popup_62ec0d023767e48cde9812c7dd480c2a.setContent(html_bffa318481fbc6f3a5a62a248d69b381);
+            
+        
+
+        rectangle_d89b27703aaeaf1d30a7aee84b5bc016.bindPopup(popup_62ec0d023767e48cde9812c7dd480c2a)
+        ;
+
+        
+    
+    
+            var rectangle_3420fb0ff0a11a403a6636d61a96b4c5 = L.rectangle(
+                [[26.459999999999997, 80.25999999999999], [26.48, 80.28]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.18126133217308435, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_bf73483e6a73f5d07641e3ce12ccd176 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f9fcc0b059c40efce6cb07c45ae71927 = $(`<div id="html_f9fcc0b059c40efce6cb07c45ae71927" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 5<br>Major road within 1 km: no<br>Schools within 2 km: 6<br>Nearest active monitor: 4.9 km</div>`)[0];
+                popup_bf73483e6a73f5d07641e3ce12ccd176.setContent(html_f9fcc0b059c40efce6cb07c45ae71927);
+            
+        
+
+        rectangle_3420fb0ff0a11a403a6636d61a96b4c5.bindPopup(popup_bf73483e6a73f5d07641e3ce12ccd176)
+        ;
+
+        
+    
+    
+            var rectangle_816f787e97ba444c26818a5eb31a1d6b = L.rectangle(
+                [[26.459999999999997, 80.27999999999999], [26.48, 80.3]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1364202606280766, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_f5aba3ca346163c219ab37f8daa2668c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_23c2bd9cb00254026f4490f44a524144 = $(`<div id="html_23c2bd9cb00254026f4490f44a524144" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 2<br>Major road within 1 km: no<br>Schools within 2 km: 9<br>Nearest active monitor: 3.3 km</div>`)[0];
+                popup_f5aba3ca346163c219ab37f8daa2668c.setContent(html_23c2bd9cb00254026f4490f44a524144);
+            
+        
+
+        rectangle_816f787e97ba444c26818a5eb31a1d6b.bindPopup(popup_f5aba3ca346163c219ab37f8daa2668c)
+        ;
+
+        
+    
+    
+            var rectangle_d32e2a7d6ea94dc0dba422fba397f18c = L.rectangle(
+                [[26.459999999999997, 80.29999999999998], [26.48, 80.32]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.13585653852407634, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_b266dc2798ed1707338bed69937716ac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d188342fe362b5a57cdc892121fb6e08 = $(`<div id="html_d188342fe362b5a57cdc892121fb6e08" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 2<br>Major road within 1 km: yes<br>Schools within 2 km: 10<br>Nearest active monitor: 1.3 km</div>`)[0];
+                popup_b266dc2798ed1707338bed69937716ac.setContent(html_d188342fe362b5a57cdc892121fb6e08);
+            
+        
+
+        rectangle_d32e2a7d6ea94dc0dba422fba397f18c.bindPopup(popup_b266dc2798ed1707338bed69937716ac)
+        ;
+
+        
+    
+    
+            var rectangle_5231daf1d3c83828ec07518f2596f440 = L.rectangle(
+                [[26.459999999999997, 80.33999999999997], [26.48, 80.35999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10497112052647259, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_94f2ffb3791bff3f4d25b9036137c596 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1221a77dbd2e3fac655f9d2fbfaaa1cd = $(`<div id="html_1221a77dbd2e3fac655f9d2fbfaaa1cd" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 1<br>Nearest active monitor: 2.7 km</div>`)[0];
+                popup_94f2ffb3791bff3f4d25b9036137c596.setContent(html_1221a77dbd2e3fac655f9d2fbfaaa1cd);
+            
+        
+
+        rectangle_5231daf1d3c83828ec07518f2596f440.bindPopup(popup_94f2ffb3791bff3f4d25b9036137c596)
+        ;
+
+        
+    
+    
+            var rectangle_a32445802093dcd408c2c1bc78ca58a2 = L.rectangle(
+                [[26.459999999999997, 80.35999999999997], [26.48, 80.37999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.16920861833843795, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_74aeddfe85d3cfd0516e1ff1641e40f0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bb2eb0ed4b7bcbfe5733a3cdfe7ba6eb = $(`<div id="html_bb2eb0ed4b7bcbfe5733a3cdfe7ba6eb" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: yes<br>Schools within 2 km: 3<br>Nearest active monitor: 4.7 km</div>`)[0];
+                popup_74aeddfe85d3cfd0516e1ff1641e40f0.setContent(html_bb2eb0ed4b7bcbfe5733a3cdfe7ba6eb);
+            
+        
+
+        rectangle_a32445802093dcd408c2c1bc78ca58a2.bindPopup(popup_74aeddfe85d3cfd0516e1ff1641e40f0)
+        ;
+
+        
+    
+    
+            var rectangle_34b11e3023fcc8ce92c9713d5582e8a4 = L.rectangle(
+                [[26.459999999999997, 80.37999999999997], [26.48, 80.39999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11849671027386006, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_6f0f2b19a2dbea40d452b18695338648 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6cef21320cc50e4c7de805ae13f489e7 = $(`<div id="html_6cef21320cc50e4c7de805ae13f489e7" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 6.7 km</div>`)[0];
+                popup_6f0f2b19a2dbea40d452b18695338648.setContent(html_6cef21320cc50e4c7de805ae13f489e7);
+            
+        
+
+        rectangle_34b11e3023fcc8ce92c9713d5582e8a4.bindPopup(popup_6f0f2b19a2dbea40d452b18695338648)
+        ;
+
+        
+    
+    
+            var rectangle_fee58321b6ca2352e93b51ecdc53480b = L.rectangle(
+                [[26.459999999999997, 80.41999999999996], [26.48, 80.43999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1295370195046116, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_fe86e06dc9f26340e6ab95b2d5a5c366 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2abba244f9c022525b524985e43ee17b = $(`<div id="html_2abba244f9c022525b524985e43ee17b" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 4<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 10.6 km</div>`)[0];
+                popup_fe86e06dc9f26340e6ab95b2d5a5c366.setContent(html_2abba244f9c022525b524985e43ee17b);
+            
+        
+
+        rectangle_fee58321b6ca2352e93b51ecdc53480b.bindPopup(popup_fe86e06dc9f26340e6ab95b2d5a5c366)
+        ;
+
+        
+    
+    
+            var rectangle_b197692e08c5f6b2418005b1ea48e805 = L.rectangle(
+                [[26.459999999999997, 80.43999999999996], [26.48, 80.45999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1701143928658187, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_8d06448daf595234f9fe3695b895f508 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_21a48744184b5515b30fedb4c1c5b326 = $(`<div id="html_21a48744184b5515b30fedb4c1c5b326" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 4<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 12.6 km</div>`)[0];
+                popup_8d06448daf595234f9fe3695b895f508.setContent(html_21a48744184b5515b30fedb4c1c5b326);
+            
+        
+
+        rectangle_b197692e08c5f6b2418005b1ea48e805.bindPopup(popup_8d06448daf595234f9fe3695b895f508)
+        ;
+
+        
+    
+    
+            var rectangle_27fa0d53179bf6706fccba2378aa094f = L.rectangle(
+                [[26.459999999999997, 80.45999999999995], [26.48, 80.47999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.16221864955093998, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_ffa881f9a48c6c1b0bd039a2391215de = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_29b7f005242f0bbbb87af58096d24007 = $(`<div id="html_29b7f005242f0bbbb87af58096d24007" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 1<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 14.6 km</div>`)[0];
+                popup_ffa881f9a48c6c1b0bd039a2391215de.setContent(html_29b7f005242f0bbbb87af58096d24007);
+            
+        
+
+        rectangle_27fa0d53179bf6706fccba2378aa094f.bindPopup(popup_ffa881f9a48c6c1b0bd039a2391215de)
+        ;
+
+        
+    
+    
+            var rectangle_804821d3f43c341e7b5f0296989e8cf4 = L.rectangle(
+                [[26.459999999999997, 80.47999999999995], [26.48, 80.49999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1553170818347988, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_0ed9293aa7ef7989f70c9f5fee8a04bd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_82b0a72babaa194c7b17e8618eedc95c = $(`<div id="html_82b0a72babaa194c7b17e8618eedc95c" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 16.6 km</div>`)[0];
+                popup_0ed9293aa7ef7989f70c9f5fee8a04bd.setContent(html_82b0a72babaa194c7b17e8618eedc95c);
+            
+        
+
+        rectangle_804821d3f43c341e7b5f0296989e8cf4.bindPopup(popup_0ed9293aa7ef7989f70c9f5fee8a04bd)
+        ;
+
+        
+    
+    
+            var rectangle_d43b4206afea73f4552a3c763df22858 = L.rectangle(
+                [[26.479999999999997, 80.2], [26.5, 80.22000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1050175498929151, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_f1cc5f0d757d9669932937780efe5479 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_58629d47d2e0f55ce4bf9ee314da2438 = $(`<div id="html_58629d47d2e0f55ce4bf9ee314da2438" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 4.5 km</div>`)[0];
+                popup_f1cc5f0d757d9669932937780efe5479.setContent(html_58629d47d2e0f55ce4bf9ee314da2438);
+            
+        
+
+        rectangle_d43b4206afea73f4552a3c763df22858.bindPopup(popup_f1cc5f0d757d9669932937780efe5479)
+        ;
+
+        
+    
+    
+            var rectangle_fa84de2739dc42fdb5ae221e2988cae8 = L.rectangle(
+                [[26.479999999999997, 80.22], [26.5, 80.24000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.105462788127434, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_0d8984d9bc09bf15c0a9f5567f2a0fb3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bd737c3aa6ab0990e2a1787f0693c8f9 = $(`<div id="html_bd737c3aa6ab0990e2a1787f0693c8f9" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 1<br>Nearest active monitor: 2.9 km</div>`)[0];
+                popup_0d8984d9bc09bf15c0a9f5567f2a0fb3.setContent(html_bd737c3aa6ab0990e2a1787f0693c8f9);
+            
+        
+
+        rectangle_fa84de2739dc42fdb5ae221e2988cae8.bindPopup(popup_0d8984d9bc09bf15c0a9f5567f2a0fb3)
+        ;
+
+        
+    
+    
+            var rectangle_212ac5a592ab2229b31d0f81ccd4e6fd = L.rectangle(
+                [[26.479999999999997, 80.24], [26.5, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10410227665016511, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_e76f1fc7a079ec8236bcb6ed65104332 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7016eac3f33cebd19fa34ea6cfc2c99e = $(`<div id="html_7016eac3f33cebd19fa34ea6cfc2c99e" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 1<br>Nearest active monitor: 2.2 km</div>`)[0];
+                popup_e76f1fc7a079ec8236bcb6ed65104332.setContent(html_7016eac3f33cebd19fa34ea6cfc2c99e);
+            
+        
+
+        rectangle_212ac5a592ab2229b31d0f81ccd4e6fd.bindPopup(popup_e76f1fc7a079ec8236bcb6ed65104332)
+        ;
+
+        
+    
+    
+            var rectangle_546995dbc06c12a354c0c76515c539e2 = L.rectangle(
+                [[26.479999999999997, 80.25999999999999], [26.5, 80.28]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1555811620872497, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_26493689438affe568fca86a3fc7fc0d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b67e4b80b0d3bb218ac64c3048a864d = $(`<div id="html_1b67e4b80b0d3bb218ac64c3048a864d" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: yes<br>Schools within 2 km: 4<br>Nearest active monitor: 3.0 km</div>`)[0];
+                popup_26493689438affe568fca86a3fc7fc0d.setContent(html_1b67e4b80b0d3bb218ac64c3048a864d);
+            
+        
+
+        rectangle_546995dbc06c12a354c0c76515c539e2.bindPopup(popup_26493689438affe568fca86a3fc7fc0d)
+        ;
+
+        
+    
+    
+            var rectangle_454c25efb0cf23aa53263eea1af4d3db = L.rectangle(
+                [[26.479999999999997, 80.27999999999999], [26.5, 80.3]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1656468594472997, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_b37ace2a8185ad48de193025c415015f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_17ad52bab45d70e5fb375e2b91864889 = $(`<div id="html_17ad52bab45d70e5fb375e2b91864889" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 6<br>Nearest active monitor: 3.9 km</div>`)[0];
+                popup_b37ace2a8185ad48de193025c415015f.setContent(html_17ad52bab45d70e5fb375e2b91864889);
+            
+        
+
+        rectangle_454c25efb0cf23aa53263eea1af4d3db.bindPopup(popup_b37ace2a8185ad48de193025c415015f)
+        ;
+
+        
+    
+    
+            var rectangle_c09730158f2e4758498fb9204a4c4a36 = L.rectangle(
+                [[26.479999999999997, 80.31999999999998], [26.5, 80.33999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10424739376942431, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_e4fbac70b68cbf2d2c0b4f2f35f3a8d4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d94dbef8796eeece28c3c7fbc88b532a = $(`<div id="html_d94dbef8796eeece28c3c7fbc88b532a" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 1<br>Nearest active monitor: 2.3 km</div>`)[0];
+                popup_e4fbac70b68cbf2d2c0b4f2f35f3a8d4.setContent(html_d94dbef8796eeece28c3c7fbc88b532a);
+            
+        
+
+        rectangle_c09730158f2e4758498fb9204a4c4a36.bindPopup(popup_e4fbac70b68cbf2d2c0b4f2f35f3a8d4)
+        ;
+
+        
+    
+    
+            var rectangle_5518d10d7f70a6793d74e5548f8e1446 = L.rectangle(
+                [[26.479999999999997, 80.33999999999997], [26.5, 80.35999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10320447577377666, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_2a93c915531e8aed072d67f02ee266d5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_029d620aab98d420a55a99a1fc26132e = $(`<div id="html_029d620aab98d420a55a99a1fc26132e" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 3.5 km</div>`)[0];
+                popup_2a93c915531e8aed072d67f02ee266d5.setContent(html_029d620aab98d420a55a99a1fc26132e);
+            
+        
+
+        rectangle_5518d10d7f70a6793d74e5548f8e1446.bindPopup(popup_2a93c915531e8aed072d67f02ee266d5)
+        ;
+
+        
+    
+    
+            var rectangle_d1d13111ae75048a08eb91cae30cf708 = L.rectangle(
+                [[26.479999999999997, 80.37999999999997], [26.5, 80.39999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11946392969369651, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_09d4558e0394147510ec6bf199739137 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aead5242acdc0a72cb89577247e37207 = $(`<div id="html_aead5242acdc0a72cb89577247e37207" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 7.0 km</div>`)[0];
+                popup_09d4558e0394147510ec6bf199739137.setContent(html_aead5242acdc0a72cb89577247e37207);
+            
+        
+
+        rectangle_d1d13111ae75048a08eb91cae30cf708.bindPopup(popup_09d4558e0394147510ec6bf199739137)
+        ;
+
+        
+    
+    
+            var rectangle_acf06b5baa723975bdb63499264f565a = L.rectangle(
+                [[26.479999999999997, 80.43999999999996], [26.5, 80.45999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.14743022781981016, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_c2819d47f51389a2fe4f6ec1f45eebe9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b4d6272e29a847754611d94b2d8d992 = $(`<div id="html_5b4d6272e29a847754611d94b2d8d992" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 12.8 km</div>`)[0];
+                popup_c2819d47f51389a2fe4f6ec1f45eebe9.setContent(html_5b4d6272e29a847754611d94b2d8d992);
+            
+        
+
+        rectangle_acf06b5baa723975bdb63499264f565a.bindPopup(popup_c2819d47f51389a2fe4f6ec1f45eebe9)
+        ;
+
+        
+    
+    
+            var rectangle_0d8bd811d9f10f3a247becebb8a87987 = L.rectangle(
+                [[26.479999999999997, 80.45999999999995], [26.5, 80.47999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1273478538240533, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_e2df018472bc23408111e2f05920f36e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_176ce5e60ceeedb51e9596c077e7570d = $(`<div id="html_176ce5e60ceeedb51e9596c077e7570d" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 2<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 14.8 km</div>`)[0];
+                popup_e2df018472bc23408111e2f05920f36e.setContent(html_176ce5e60ceeedb51e9596c077e7570d);
+            
+        
+
+        rectangle_0d8bd811d9f10f3a247becebb8a87987.bindPopup(popup_e2df018472bc23408111e2f05920f36e)
+        ;
+
+        
+    
+    
+            var rectangle_39ee480f5e42a54e70875d382e02cb10 = L.rectangle(
+                [[26.479999999999997, 80.47999999999995], [26.5, 80.49999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11549581356600669, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_5cf1a7eade1927fb91803cb527130e80 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_09f2f9d844e263289bee7de8739bb0ec = $(`<div id="html_09f2f9d844e263289bee7de8739bb0ec" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 16.7 km</div>`)[0];
+                popup_5cf1a7eade1927fb91803cb527130e80.setContent(html_09f2f9d844e263289bee7de8739bb0ec);
+            
+        
+
+        rectangle_39ee480f5e42a54e70875d382e02cb10.bindPopup(popup_5cf1a7eade1927fb91803cb527130e80)
+        ;
+
+        
+    
+    
+            var rectangle_6747b9e6d71b0d81b0512c3336a3ac30 = L.rectangle(
+                [[26.499999999999996, 80.24], [26.52, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10043196051158183, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_981084310e7a57dd3866543114a6f574 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_18fff0aab3beb2f3ffb276f0f639a3c9 = $(`<div id="html_18fff0aab3beb2f3ffb276f0f639a3c9" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 3<br>Nearest active monitor: 0.0 km</div>`)[0];
+                popup_981084310e7a57dd3866543114a6f574.setContent(html_18fff0aab3beb2f3ffb276f0f639a3c9);
+            
+        
+
+        rectangle_6747b9e6d71b0d81b0512c3336a3ac30.bindPopup(popup_981084310e7a57dd3866543114a6f574)
+        ;
+
+        
+    
+    
+            var rectangle_5a4a433db982f56a2346db70710bb5f3 = L.rectangle(
+                [[26.499999999999996, 80.35999999999997], [26.52, 80.37999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10594419830964825, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_fb5c9ec29bc4b48615dc8e1c6d15a82f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d25f675e3f5f32680c5fb10228805584 = $(`<div id="html_d25f675e3f5f32680c5fb10228805584" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 6.4 km</div>`)[0];
+                popup_fb5c9ec29bc4b48615dc8e1c6d15a82f.setContent(html_d25f675e3f5f32680c5fb10228805584);
+            
+        
+
+        rectangle_5a4a433db982f56a2346db70710bb5f3.bindPopup(popup_fb5c9ec29bc4b48615dc8e1c6d15a82f)
+        ;
+
+        
+    
+    
+            var rectangle_68cfe270775cc8f32a0365427806bbf6 = L.rectangle(
+                [[26.499999999999996, 80.39999999999996], [26.52, 80.41999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.14491145800348257, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_a0bf3defc0d5ed1496313039af7a332e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4416a0d5eab74c67340287fee10dd636 = $(`<div id="html_4416a0d5eab74c67340287fee10dd636" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 2<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 9.7 km</div>`)[0];
+                popup_a0bf3defc0d5ed1496313039af7a332e.setContent(html_4416a0d5eab74c67340287fee10dd636);
+            
+        
+
+        rectangle_68cfe270775cc8f32a0365427806bbf6.bindPopup(popup_a0bf3defc0d5ed1496313039af7a332e)
+        ;
+
+        
+    
+    
+            var rectangle_e413b082450aa58e6394d2aee70e0107 = L.rectangle(
+                [[26.499999999999996, 80.41999999999996], [26.52, 80.43999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1596619684639365, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_68ea7b068e7f7f4382c4c36a66643016 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_281f965b2098d3bf3dd9840daf08e56f = $(`<div id="html_281f965b2098d3bf3dd9840daf08e56f" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 2<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 11.5 km</div>`)[0];
+                popup_68ea7b068e7f7f4382c4c36a66643016.setContent(html_281f965b2098d3bf3dd9840daf08e56f);
+            
+        
+
+        rectangle_e413b082450aa58e6394d2aee70e0107.bindPopup(popup_68ea7b068e7f7f4382c4c36a66643016)
+        ;
+
+        
+    
+    
+            var rectangle_3fc8f4e5b8f3082018cc2f906d32c257 = L.rectangle(
+                [[26.499999999999996, 80.43999999999996], [26.52, 80.45999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.13464512883546775, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_b1d1ea74d14e9646de5d16c5054154fb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_043a6ba87ebd7b279c580362d855ac56 = $(`<div id="html_043a6ba87ebd7b279c580362d855ac56" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 3<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 13.4 km</div>`)[0];
+                popup_b1d1ea74d14e9646de5d16c5054154fb.setContent(html_043a6ba87ebd7b279c580362d855ac56);
+            
+        
+
+        rectangle_3fc8f4e5b8f3082018cc2f906d32c257.bindPopup(popup_b1d1ea74d14e9646de5d16c5054154fb)
+        ;
+
+        
+    
+    
+            var rectangle_dde3bec58d9b126e99f6abced61de557 = L.rectangle(
+                [[26.499999999999996, 80.45999999999995], [26.52, 80.47999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.15931614240860562, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_50dd7719c27ff9f36718b2eac2c8403a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cf638e9e6f64e10e91743bdb1bcb8273 = $(`<div id="html_cf638e9e6f64e10e91743bdb1bcb8273" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 15.3 km</div>`)[0];
+                popup_50dd7719c27ff9f36718b2eac2c8403a.setContent(html_cf638e9e6f64e10e91743bdb1bcb8273);
+            
+        
+
+        rectangle_dde3bec58d9b126e99f6abced61de557.bindPopup(popup_50dd7719c27ff9f36718b2eac2c8403a)
+        ;
+
+        
+    
+    
+            var rectangle_4120010d2cd2caed997f18d1e738f9a9 = L.rectangle(
+                [[26.499999999999996, 80.47999999999995], [26.52, 80.49999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.14767844018224438, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_889b907cf9fb33ec6050b18ab5d14ea2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3f1acf1cdd87910ac441b5c5171aaae = $(`<div id="html_d3f1acf1cdd87910ac441b5c5171aaae" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 17.2 km</div>`)[0];
+                popup_889b907cf9fb33ec6050b18ab5d14ea2.setContent(html_d3f1acf1cdd87910ac441b5c5171aaae);
+            
+        
+
+        rectangle_4120010d2cd2caed997f18d1e738f9a9.bindPopup(popup_889b907cf9fb33ec6050b18ab5d14ea2)
+        ;
+
+        
+    
+    
+            var rectangle_a0cd0ea2d22495d52425656af170246d = L.rectangle(
+                [[26.519999999999996, 80.2], [26.54, 80.22000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10251089987336627, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_b18c45f5e18fd1f6a2cfa918f7a0db88 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b1a61379aa63e3b0f4cdbce4a0a8124d = $(`<div id="html_b1a61379aa63e3b0f4cdbce4a0a8124d" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 4.5 km</div>`)[0];
+                popup_b18c45f5e18fd1f6a2cfa918f7a0db88.setContent(html_b1a61379aa63e3b0f4cdbce4a0a8124d);
+            
+        
+
+        rectangle_a0cd0ea2d22495d52425656af170246d.bindPopup(popup_b18c45f5e18fd1f6a2cfa918f7a0db88)
+        ;
+
+        
+    
+    
+            var rectangle_64bad9d3eaeffdc2d716461904526d83 = L.rectangle(
+                [[26.519999999999996, 80.22], [26.54, 80.24000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1197142264563216, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_a3f3ba088faec1b5da9e8a8f4b5ee1c3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0dc913f2a1e435c93a3c15a197567764 = $(`<div id="html_0dc913f2a1e435c93a3c15a197567764" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 1<br>Nearest active monitor: 3.0 km</div>`)[0];
+                popup_a3f3ba088faec1b5da9e8a8f4b5ee1c3.setContent(html_0dc913f2a1e435c93a3c15a197567764);
+            
+        
+
+        rectangle_64bad9d3eaeffdc2d716461904526d83.bindPopup(popup_a3f3ba088faec1b5da9e8a8f4b5ee1c3)
+        ;
+
+        
+    
+    
+            var rectangle_7985421c6b5468cd2d47e8b112fd7fd3 = L.rectangle(
+                [[26.519999999999996, 80.33999999999997], [26.54, 80.35999999999999]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10661829462698691, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_de1696c302628c491017ef8f328ad6ac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1daca8fe4cd059d7846c40a52dc2fdbe = $(`<div id="html_1daca8fe4cd059d7846c40a52dc2fdbe" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 7.1 km</div>`)[0];
+                popup_de1696c302628c491017ef8f328ad6ac.setContent(html_1daca8fe4cd059d7846c40a52dc2fdbe);
+            
+        
+
+        rectangle_7985421c6b5468cd2d47e8b112fd7fd3.bindPopup(popup_de1696c302628c491017ef8f328ad6ac)
+        ;
+
+        
+    
+    
+            var rectangle_b8b75698c27181dac2e45496e6831618 = L.rectangle(
+                [[26.519999999999996, 80.35999999999997], [26.54, 80.37999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10750473309434959, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_8a9837e2e679725dd31374b5f081c059 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5d922b6b613830523153e88181ccb079 = $(`<div id="html_5d922b6b613830523153e88181ccb079" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 8.1 km</div>`)[0];
+                popup_8a9837e2e679725dd31374b5f081c059.setContent(html_5d922b6b613830523153e88181ccb079);
+            
+        
+
+        rectangle_b8b75698c27181dac2e45496e6831618.bindPopup(popup_8a9837e2e679725dd31374b5f081c059)
+        ;
+
+        
+    
+    
+            var rectangle_1b7a662cfb9364d05a66fe40372318ea = L.rectangle(
+                [[26.519999999999996, 80.39999999999996], [26.54, 80.41999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10604939543622965, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_518a8f673cb32419298ee40c8f8cb998 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_478342c60ba1f9834b53694624cdbd49 = $(`<div id="html_478342c60ba1f9834b53694624cdbd49" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 10.9 km</div>`)[0];
+                popup_518a8f673cb32419298ee40c8f8cb998.setContent(html_478342c60ba1f9834b53694624cdbd49);
+            
+        
+
+        rectangle_1b7a662cfb9364d05a66fe40372318ea.bindPopup(popup_518a8f673cb32419298ee40c8f8cb998)
+        ;
+
+        
+    
+    
+            var rectangle_5f227a16cd4f4f472acec7b57e5182a7 = L.rectangle(
+                [[26.519999999999996, 80.41999999999996], [26.54, 80.43999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12783031248010357, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_f4b6e7b3d9e8ee88dda542322641d164 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_97ceb8ba5ae22a26a8226598dc0232d4 = $(`<div id="html_97ceb8ba5ae22a26a8226598dc0232d4" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 4<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 12.5 km</div>`)[0];
+                popup_f4b6e7b3d9e8ee88dda542322641d164.setContent(html_97ceb8ba5ae22a26a8226598dc0232d4);
+            
+        
+
+        rectangle_5f227a16cd4f4f472acec7b57e5182a7.bindPopup(popup_f4b6e7b3d9e8ee88dda542322641d164)
+        ;
+
+        
+    
+    
+            var rectangle_83445aef1d2d42727d835a39b28d0873 = L.rectangle(
+                [[26.519999999999996, 80.43999999999996], [26.54, 80.45999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.17651694402486634, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_e317a0639fe78af12b6171e51971dfd6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_616903b66a3caf2b88b317314ecd3424 = $(`<div id="html_616903b66a3caf2b88b317314ecd3424" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 3<br>Industrial areas: 1<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 14.2 km</div>`)[0];
+                popup_e317a0639fe78af12b6171e51971dfd6.setContent(html_616903b66a3caf2b88b317314ecd3424);
+            
+        
+
+        rectangle_83445aef1d2d42727d835a39b28d0873.bindPopup(popup_e317a0639fe78af12b6171e51971dfd6)
+        ;
+
+        
+    
+    
+            var rectangle_94ff1abb78a3aca00b64563a5533e004 = L.rectangle(
+                [[26.519999999999996, 80.45999999999995], [26.54, 80.47999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1445362513959717, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_1a91d57da4eb03c2a1dce7a318aafc5e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ea9f56fdaec102705a3aca95f300b054 = $(`<div id="html_ea9f56fdaec102705a3aca95f300b054" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 16.0 km</div>`)[0];
+                popup_1a91d57da4eb03c2a1dce7a318aafc5e.setContent(html_ea9f56fdaec102705a3aca95f300b054);
+            
+        
+
+        rectangle_94ff1abb78a3aca00b64563a5533e004.bindPopup(popup_1a91d57da4eb03c2a1dce7a318aafc5e)
+        ;
+
+        
+    
+    
+            var rectangle_842f9e782deb673c6faf69043831cef3 = L.rectangle(
+                [[26.519999999999996, 80.47999999999995], [26.54, 80.49999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1496129049803994, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_4d22ff22aea87c7dfb6de2be3a282b2b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_da317c4ab16bc668f4a7c60bc0b416ae = $(`<div id="html_da317c4ab16bc668f4a7c60bc0b416ae" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 17.9 km</div>`)[0];
+                popup_4d22ff22aea87c7dfb6de2be3a282b2b.setContent(html_da317c4ab16bc668f4a7c60bc0b416ae);
+            
+        
+
+        rectangle_842f9e782deb673c6faf69043831cef3.bindPopup(popup_4d22ff22aea87c7dfb6de2be3a282b2b)
+        ;
+
+        
+    
+    
+            var rectangle_f20b5719facebbfa31e4f3f3a701714a = L.rectangle(
+                [[26.539999999999996, 80.22], [26.56, 80.24000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11348043547699421, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_14b9dea390c2ecf4dd04e7a69ee26d19 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cb162e6d2f2d8cc910e41b95a8b1ec96 = $(`<div id="html_cb162e6d2f2d8cc910e41b95a8b1ec96" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 4.9 km</div>`)[0];
+                popup_14b9dea390c2ecf4dd04e7a69ee26d19.setContent(html_cb162e6d2f2d8cc910e41b95a8b1ec96);
+            
+        
+
+        rectangle_f20b5719facebbfa31e4f3f3a701714a.bindPopup(popup_14b9dea390c2ecf4dd04e7a69ee26d19)
+        ;
+
+        
+    
+    
+            var rectangle_31d738ea2b76f370e47a2717e946a7f7 = L.rectangle(
+                [[26.539999999999996, 80.35999999999997], [26.56, 80.37999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10555637443516805, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_7ae2a89cdd188040b479f1f9b2a49103 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d0606cfa9e64b8c509c1ad7d4a80460a = $(`<div id="html_d0606cfa9e64b8c509c1ad7d4a80460a" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 10.0 km</div>`)[0];
+                popup_7ae2a89cdd188040b479f1f9b2a49103.setContent(html_d0606cfa9e64b8c509c1ad7d4a80460a);
+            
+        
+
+        rectangle_31d738ea2b76f370e47a2717e946a7f7.bindPopup(popup_7ae2a89cdd188040b479f1f9b2a49103)
+        ;
+
+        
+    
+    
+            var rectangle_2c246b05f6c7ea46df44e5c460a6ca28 = L.rectangle(
+                [[26.539999999999996, 80.37999999999997], [26.56, 80.39999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11229846378258895, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_89079630b664c876a146ce247610a783 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf82991f4ab0f1b51ee1e6a77f25edf5 = $(`<div id="html_bf82991f4ab0f1b51ee1e6a77f25edf5" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 11.1 km</div>`)[0];
+                popup_89079630b664c876a146ce247610a783.setContent(html_bf82991f4ab0f1b51ee1e6a77f25edf5);
+            
+        
+
+        rectangle_2c246b05f6c7ea46df44e5c460a6ca28.bindPopup(popup_89079630b664c876a146ce247610a783)
+        ;
+
+        
+    
+    
+            var rectangle_ecba99edd706ad02725c2a86cc08412b = L.rectangle(
+                [[26.539999999999996, 80.39999999999996], [26.56, 80.41999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1274771835031835, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_545575b7e5819ee877d3b0c49c0b99a3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6b7a4b8258cdefc99763d8800229c6dd = $(`<div id="html_6b7a4b8258cdefc99763d8800229c6dd" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 4<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 12.4 km</div>`)[0];
+                popup_545575b7e5819ee877d3b0c49c0b99a3.setContent(html_6b7a4b8258cdefc99763d8800229c6dd);
+            
+        
+
+        rectangle_ecba99edd706ad02725c2a86cc08412b.bindPopup(popup_545575b7e5819ee877d3b0c49c0b99a3)
+        ;
+
+        
+    
+    
+            var rectangle_b1e18c67889280e89842883d8c5da59e = L.rectangle(
+                [[26.539999999999996, 80.41999999999996], [26.56, 80.43999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.13072349349738174, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_c4f93e5dcc23b6ff2e05b3c19ab633b1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d4a08fc01cd9298099b8fd79e3b953e7 = $(`<div id="html_d4a08fc01cd9298099b8fd79e3b953e7" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 4<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 13.8 km</div>`)[0];
+                popup_c4f93e5dcc23b6ff2e05b3c19ab633b1.setContent(html_d4a08fc01cd9298099b8fd79e3b953e7);
+            
+        
+
+        rectangle_b1e18c67889280e89842883d8c5da59e.bindPopup(popup_c4f93e5dcc23b6ff2e05b3c19ab633b1)
+        ;
+
+        
+    
+    
+            var rectangle_d96e3cff0a05584c77bfc7d5a3de54c0 = L.rectangle(
+                [[26.539999999999996, 80.43999999999996], [26.56, 80.45999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.11711593675419726, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_55669e355ac40c7dfbf6f25b483d79e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a5b458a14afe662884780ff11b22935d = $(`<div id="html_a5b458a14afe662884780ff11b22935d" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 15.4 km</div>`)[0];
+                popup_55669e355ac40c7dfbf6f25b483d79e5.setContent(html_a5b458a14afe662884780ff11b22935d);
+            
+        
+
+        rectangle_d96e3cff0a05584c77bfc7d5a3de54c0.bindPopup(popup_55669e355ac40c7dfbf6f25b483d79e5)
+        ;
+
+        
+    
+    
+            var rectangle_c68663105b54484ceabf4a6f4f90ff17 = L.rectangle(
+                [[26.539999999999996, 80.47999999999995], [26.56, 80.49999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.15220825787324524, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_42bbad6977603412ca5b47757aba9ba8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d5f9bd5a542333a4df9cd9d5a3eeb82f = $(`<div id="html_d5f9bd5a542333a4df9cd9d5a3eeb82f" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 18.8 km</div>`)[0];
+                popup_42bbad6977603412ca5b47757aba9ba8.setContent(html_d5f9bd5a542333a4df9cd9d5a3eeb82f);
+            
+        
+
+        rectangle_c68663105b54484ceabf4a6f4f90ff17.bindPopup(popup_42bbad6977603412ca5b47757aba9ba8)
+        ;
+
+        
+    
+    
+            var rectangle_b2535aa9fb435664e2e342786b30860a = L.rectangle(
+                [[26.559999999999995, 80.2], [26.58, 80.22000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10716553673446866, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_7949ddc520d08c09502d789fc4693d83 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4e25d7f60273176f24b7ddbbbff86e61 = $(`<div id="html_4e25d7f60273176f24b7ddbbbff86e61" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 7.7 km</div>`)[0];
+                popup_7949ddc520d08c09502d789fc4693d83.setContent(html_4e25d7f60273176f24b7ddbbbff86e61);
+            
+        
+
+        rectangle_b2535aa9fb435664e2e342786b30860a.bindPopup(popup_7949ddc520d08c09502d789fc4693d83)
+        ;
+
+        
+    
+    
+            var rectangle_b431f95eafbfd34ea513d7060b63918c = L.rectangle(
+                [[26.559999999999995, 80.22], [26.58, 80.24000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12571729197225778, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_976d292e62f1b30fbbce0c7a26eec1ba = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e87a18f9842aac04717708eb3e55a294 = $(`<div id="html_e87a18f9842aac04717708eb3e55a294" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 6.9 km</div>`)[0];
+                popup_976d292e62f1b30fbbce0c7a26eec1ba.setContent(html_e87a18f9842aac04717708eb3e55a294);
+            
+        
+
+        rectangle_b431f95eafbfd34ea513d7060b63918c.bindPopup(popup_976d292e62f1b30fbbce0c7a26eec1ba)
+        ;
+
+        
+    
+    
+            var rectangle_e4580c48b982dd6b8d64db96d2e4f9d6 = L.rectangle(
+                [[26.559999999999995, 80.24], [26.58, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.13702898503706623, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_072425c3e854b4eaef0b6bf528778adb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e0736470dc90d06ce34ad549dd84eafc = $(`<div id="html_e0736470dc90d06ce34ad549dd84eafc" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 1<br>Nearest active monitor: 6.7 km</div>`)[0];
+                popup_072425c3e854b4eaef0b6bf528778adb.setContent(html_e0736470dc90d06ce34ad549dd84eafc);
+            
+        
+
+        rectangle_e4580c48b982dd6b8d64db96d2e4f9d6.bindPopup(popup_072425c3e854b4eaef0b6bf528778adb)
+        ;
+
+        
+    
+    
+            var rectangle_a91908b95568acc515710ecdf13c2c8a = L.rectangle(
+                [[26.559999999999995, 80.37999999999997], [26.58, 80.39999999999998]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1143458122752792, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_18a0b15764ccd8d26423451ecfd63768 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_31401d75e9633fb54395aaedce621af8 = $(`<div id="html_31401d75e9633fb54395aaedce621af8" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 12.9 km</div>`)[0];
+                popup_18a0b15764ccd8d26423451ecfd63768.setContent(html_31401d75e9633fb54395aaedce621af8);
+            
+        
+
+        rectangle_a91908b95568acc515710ecdf13c2c8a.bindPopup(popup_18a0b15764ccd8d26423451ecfd63768)
+        ;
+
+        
+    
+    
+            var rectangle_f3e398e2c39cc1b13ed4d823617e4e03 = L.rectangle(
+                [[26.559999999999995, 80.39999999999996], [26.58, 80.41999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.10779881302019392, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_78756f38ccd2d69c45a9908856f14789 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c9c15827e23d933eec7fde7a74fec75c = $(`<div id="html_c9c15827e23d933eec7fde7a74fec75c" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 14.0 km</div>`)[0];
+                popup_78756f38ccd2d69c45a9908856f14789.setContent(html_c9c15827e23d933eec7fde7a74fec75c);
+            
+        
+
+        rectangle_f3e398e2c39cc1b13ed4d823617e4e03.bindPopup(popup_78756f38ccd2d69c45a9908856f14789)
+        ;
+
+        
+    
+    
+            var rectangle_569078790b59bf9cf83c2c0dbef221b6 = L.rectangle(
+                [[26.559999999999995, 80.47999999999995], [26.58, 80.49999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.15537164623946043, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_331787b07d90aa30829e846bf1d6dd01 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8f68af7d481e9f081394c98dbf6d899c = $(`<div id="html_8f68af7d481e9f081394c98dbf6d899c" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 19.9 km</div>`)[0];
+                popup_331787b07d90aa30829e846bf1d6dd01.setContent(html_8f68af7d481e9f081394c98dbf6d899c);
+            
+        
+
+        rectangle_569078790b59bf9cf83c2c0dbef221b6.bindPopup(popup_331787b07d90aa30829e846bf1d6dd01)
+        ;
+
+        
+    
+    
+            var rectangle_0baf3fd0df2da086198a187296d2f794 = L.rectangle(
+                [[26.579999999999995, 80.2], [26.599999999999998, 80.22000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1557782555318647, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_c74aa07ed20b295570842ee1c1f8867d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_649832e4baf538d41253362a5a78d156 = $(`<div id="html_649832e4baf538d41253362a5a78d156" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 2<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 9.7 km</div>`)[0];
+                popup_c74aa07ed20b295570842ee1c1f8867d.setContent(html_649832e4baf538d41253362a5a78d156);
+            
+        
+
+        rectangle_0baf3fd0df2da086198a187296d2f794.bindPopup(popup_c74aa07ed20b295570842ee1c1f8867d)
+        ;
+
+        
+    
+    
+            var rectangle_dd3593894bb25b03a7bc7cf6bc505585 = L.rectangle(
+                [[26.579999999999995, 80.22], [26.599999999999998, 80.24000000000001]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12189744265306607, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_1f54d4723cd9c5fb6d977ca674781d53 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_097e74d424041276363a61bc9fa9d37a = $(`<div id="html_097e74d424041276363a61bc9fa9d37a" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 2<br>Major road within 1 km: no<br>Schools within 2 km: 0<br>Nearest active monitor: 9.1 km</div>`)[0];
+                popup_1f54d4723cd9c5fb6d977ca674781d53.setContent(html_097e74d424041276363a61bc9fa9d37a);
+            
+        
+
+        rectangle_dd3593894bb25b03a7bc7cf6bc505585.bindPopup(popup_1f54d4723cd9c5fb6d977ca674781d53)
+        ;
+
+        
+    
+    
+            var rectangle_5ad8f0d23e73dde47e9e02c2dcb4a0f7 = L.rectangle(
+                [[26.579999999999995, 80.24], [26.599999999999998, 80.26]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.1246810818531678, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_fe661dd69ccdd47454335d8070c1a0dd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_685f8198c2ad0dd6ccc96e8ef28fd658 = $(`<div id="html_685f8198c2ad0dd6ccc96e8ef28fd658" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 8.9 km</div>`)[0];
+                popup_fe661dd69ccdd47454335d8070c1a0dd.setContent(html_685f8198c2ad0dd6ccc96e8ef28fd658);
+            
+        
+
+        rectangle_5ad8f0d23e73dde47e9e02c2dcb4a0f7.bindPopup(popup_fe661dd69ccdd47454335d8070c1a0dd)
+        ;
+
+        
+    
+    
+            var rectangle_2e006422794f2a9b10ae18ab33556478 = L.rectangle(
+                [[26.579999999999995, 80.25999999999999], [26.599999999999998, 80.28]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.12531293425079565, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_25c614269b09d2d8d522e4a6f41e8308 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ac2c2590d47c00341f04d788c8ed66d1 = $(`<div id="html_ac2c2590d47c00341f04d788c8ed66d1" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 9.1 km</div>`)[0];
+                popup_25c614269b09d2d8d522e4a6f41e8308.setContent(html_ac2c2590d47c00341f04d788c8ed66d1);
+            
+        
+
+        rectangle_2e006422794f2a9b10ae18ab33556478.bindPopup(popup_25c614269b09d2d8d522e4a6f41e8308)
+        ;
+
+        
+    
+    
+            var rectangle_ef1037aeb322fa455a8e30fed2e8a7bd = L.rectangle(
+                [[26.579999999999995, 80.43999999999996], [26.599999999999998, 80.45999999999997]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.18140029410148392, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_b7ca3fd6d86341db618586842ecb574a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e01130189c121372fd6e8c993eaa500c = $(`<div id="html_e01130189c121372fd6e8c993eaa500c" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 3<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 18.3 km</div>`)[0];
+                popup_b7ca3fd6d86341db618586842ecb574a.setContent(html_e01130189c121372fd6e8c993eaa500c);
+            
+        
+
+        rectangle_ef1037aeb322fa455a8e30fed2e8a7bd.bindPopup(popup_b7ca3fd6d86341db618586842ecb574a)
+        ;
+
+        
+    
+    
+            var rectangle_11d2713a1845da3bc5262a86dfa49079 = L.rectangle(
+                [[26.579999999999995, 80.45999999999995], [26.599999999999998, 80.47999999999996]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.16578067801856414, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 1.0, "smoothFactor": 1.0, "stroke": false, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_667d06e87e50e75db046bd06cd620b21 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3959aabc2bd838ba158316d863b8e613 = $(`<div id="html_3959aabc2bd838ba158316d863b8e613" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 1<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 19.7 km</div>`)[0];
+                popup_667d06e87e50e75db046bd06cd620b21.setContent(html_3959aabc2bd838ba158316d863b8e613);
+            
+        
+
+        rectangle_11d2713a1845da3bc5262a86dfa49079.bindPopup(popup_667d06e87e50e75db046bd06cd620b21)
+        ;
+
+        
+    
+    
+            var marker_9c1f7db103b7320c527fae46408dabb7 = L.marker(
+                [26.589999999999996, 80.44999999999996],
+                {
+}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_4386e619a843d2e4adb7135158b7cddf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_259d12da45bc358da9844e48e34a1f8a = $(`<div id="html_259d12da45bc358da9844e48e34a1f8a" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 3<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 18.3 km</div>`)[0];
+                popup_4386e619a843d2e4adb7135158b7cddf.setContent(html_259d12da45bc358da9844e48e34a1f8a);
+            
+        
+
+        marker_9c1f7db103b7320c527fae46408dabb7.bindPopup(popup_4386e619a843d2e4adb7135158b7cddf)
+        ;
+
+        
+    
+    
+            marker_9c1f7db103b7320c527fae46408dabb7.bindTooltip(
+                `<div>
+                     Priority 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_5be936ed319f2e551210128039ee80e5 = L.marker(
+                [26.47, 80.27],
+                {
+}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_cbd579d939dd2cf4780dd72722e766a0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e2ae6f258f8c35c81d14b6e0293cf6d9 = $(`<div id="html_e2ae6f258f8c35c81d14b6e0293cf6d9" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 5<br>Major road within 1 km: no<br>Schools within 2 km: 6<br>Nearest active monitor: 4.9 km</div>`)[0];
+                popup_cbd579d939dd2cf4780dd72722e766a0.setContent(html_e2ae6f258f8c35c81d14b6e0293cf6d9);
+            
+        
+
+        marker_5be936ed319f2e551210128039ee80e5.bindPopup(popup_cbd579d939dd2cf4780dd72722e766a0)
+        ;
+
+        
+    
+    
+            marker_5be936ed319f2e551210128039ee80e5.bindTooltip(
+                `<div>
+                     Priority 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_2b099aa17f9dd47c2dc761f65f20f6c7 = L.marker(
+                [26.330000000000002, 80.46999999999996],
+                {
+}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_ce0ca65d922312c7d625455f7933c124 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_919f8fac2501715025fdaefec92fe010 = $(`<div id="html_919f8fac2501715025fdaefec92fe010" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 3<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 17.9 km</div>`)[0];
+                popup_ce0ca65d922312c7d625455f7933c124.setContent(html_919f8fac2501715025fdaefec92fe010);
+            
+        
+
+        marker_2b099aa17f9dd47c2dc761f65f20f6c7.bindPopup(popup_ce0ca65d922312c7d625455f7933c124)
+        ;
+
+        
+    
+    
+            marker_2b099aa17f9dd47c2dc761f65f20f6c7.bindTooltip(
+                `<div>
+                     Priority 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_af810497344394ee5cc8cd9ca3888e1d = L.marker(
+                [26.529999999999998, 80.44999999999996],
+                {
+}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_337679d6676885b2ea0bd76a15f8fa2c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_51c82cd5a7d8ef45570521dbe5ba918a = $(`<div id="html_51c82cd5a7d8ef45570521dbe5ba918a" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 3<br>Industrial areas: 1<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 14.2 km</div>`)[0];
+                popup_337679d6676885b2ea0bd76a15f8fa2c.setContent(html_51c82cd5a7d8ef45570521dbe5ba918a);
+            
+        
+
+        marker_af810497344394ee5cc8cd9ca3888e1d.bindPopup(popup_337679d6676885b2ea0bd76a15f8fa2c)
+        ;
+
+        
+    
+    
+            marker_af810497344394ee5cc8cd9ca3888e1d.bindTooltip(
+                `<div>
+                     Priority 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d069e2f38cf9fde30e7cfd2d6a8611e2 = L.marker(
+                [26.310000000000002, 80.27],
+                {
+}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_008ad46a0504bcfcf984df7f1b534798 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9d689ddd25a704dbbf6d794e598d6883 = $(`<div id="html_9d689ddd25a704dbbf6d794e598d6883" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 4<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 14.3 km</div>`)[0];
+                popup_008ad46a0504bcfcf984df7f1b534798.setContent(html_9d689ddd25a704dbbf6d794e598d6883);
+            
+        
+
+        marker_d069e2f38cf9fde30e7cfd2d6a8611e2.bindPopup(popup_008ad46a0504bcfcf984df7f1b534798)
+        ;
+
+        
+    
+    
+            marker_d069e2f38cf9fde30e7cfd2d6a8611e2.bindTooltip(
+                `<div>
+                     Priority 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_50b647b65993cbf7deadd87e7f3791b1 = L.marker(
+                [26.47, 80.44999999999996],
+                {
+}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_152be69c07f26d5d419f83fbf7e075b6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b887b50f9cca9497a8331bf8d74bf612 = $(`<div id="html_b887b50f9cca9497a8331bf8d74bf612" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 4<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 12.6 km</div>`)[0];
+                popup_152be69c07f26d5d419f83fbf7e075b6.setContent(html_b887b50f9cca9497a8331bf8d74bf612);
+            
+        
+
+        marker_50b647b65993cbf7deadd87e7f3791b1.bindPopup(popup_152be69c07f26d5d419f83fbf7e075b6)
+        ;
+
+        
+    
+    
+            marker_50b647b65993cbf7deadd87e7f3791b1.bindTooltip(
+                `<div>
+                     Priority 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9dfc6b91fba4b2569a2e9ea2afdf6ace = L.marker(
+                [26.47, 80.36999999999998],
+                {
+}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_7d64313864b794323164ff76b825568c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d8335a370f73838d93d297f5ee63611f = $(`<div id="html_d8335a370f73838d93d297f5ee63611f" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 1<br>Major road within 1 km: yes<br>Schools within 2 km: 3<br>Nearest active monitor: 4.7 km</div>`)[0];
+                popup_7d64313864b794323164ff76b825568c.setContent(html_d8335a370f73838d93d297f5ee63611f);
+            
+        
+
+        marker_9dfc6b91fba4b2569a2e9ea2afdf6ace.bindPopup(popup_7d64313864b794323164ff76b825568c)
+        ;
+
+        
+    
+    
+            marker_9dfc6b91fba4b2569a2e9ea2afdf6ace.bindTooltip(
+                `<div>
+                     Priority 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_abf8cf913bc229e6993c017fde5a9207 = L.marker(
+                [26.37, 80.42999999999996],
+                {
+}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_bc029aa52914e0fc348c5c32eaaed6db = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9f1e27fef0240826c01fd839ac889d51 = $(`<div id="html_9f1e27fef0240826c01fd839ac889d51" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 1<br>Nearest active monitor: 12.1 km</div>`)[0];
+                popup_bc029aa52914e0fc348c5c32eaaed6db.setContent(html_9f1e27fef0240826c01fd839ac889d51);
+            
+        
+
+        marker_abf8cf913bc229e6993c017fde5a9207.bindPopup(popup_bc029aa52914e0fc348c5c32eaaed6db)
+        ;
+
+        
+    
+    
+            marker_abf8cf913bc229e6993c017fde5a9207.bindTooltip(
+                `<div>
+                     Priority 8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b426551e68e4f4be1e37b323c93c513b = L.marker(
+                [26.589999999999996, 80.21000000000001],
+                {
+}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_499e8d18b05fc70672c0a6b3fac0bb75 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_31274260194504dcbe5cbc38af42fa4a = $(`<div id="html_31274260194504dcbe5cbc38af42fa4a" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 2<br>Industrial areas: 2<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 9.7 km</div>`)[0];
+                popup_499e8d18b05fc70672c0a6b3fac0bb75.setContent(html_31274260194504dcbe5cbc38af42fa4a);
+            
+        
+
+        marker_b426551e68e4f4be1e37b323c93c513b.bindPopup(popup_499e8d18b05fc70672c0a6b3fac0bb75)
+        ;
+
+        
+    
+    
+            marker_b426551e68e4f4be1e37b323c93c513b.bindTooltip(
+                `<div>
+                     Priority 9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_a4b14628352f2370991521589aaf22d5 = L.marker(
+                [26.569999999999997, 80.48999999999995],
+                {
+}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+        var popup_eb2a7b07ebe46e4558b7419a982cc52b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4b296fb39ee1845728f364d6ce9fad57 = $(`<div id="html_4b296fb39ee1845728f364d6ce9fad57" style="width: 100.0%; height: 100.0%;">Kilns within 2 km: 0<br>Industrial areas: 0<br>Major road within 1 km: yes<br>Schools within 2 km: 0<br>Nearest active monitor: 19.9 km</div>`)[0];
+                popup_eb2a7b07ebe46e4558b7419a982cc52b.setContent(html_4b296fb39ee1845728f364d6ce9fad57);
+            
+        
+
+        marker_a4b14628352f2370991521589aaf22d5.bindPopup(popup_eb2a7b07ebe46e4558b7419a982cc52b)
+        ;
+
+        
+    
+    
+            marker_a4b14628352f2370991521589aaf22d5.bindTooltip(
+                `<div>
+                     Priority 10
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c621e3280685830198e141f76546aa1c = L.circleMarker(
+                [26.83399722, 80.8917361],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+            circle_marker_c621e3280685830198e141f76546aa1c.bindTooltip(
+                `<div>
+                     Active monitor
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b856f0adc5c494a1415cc1deef4ef9a6 = L.circleMarker(
+                [26.8458805, 80.9365541],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+            circle_marker_b856f0adc5c494a1415cc1deef4ef9a6.bindTooltip(
+                `<div>
+                     Active monitor
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea1a7dcf73c7fe820c530a657d2eba41 = L.circleMarker(
+                [26.4703136, 80.3229863],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+            circle_marker_ea1a7dcf73c7fe820c530a657d2eba41.bindTooltip(
+                `<div>
+                     Active monitor
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f3cce2c36c3426357eca97bfcb2aa4f6 = L.circleMarker(
+                [26.766433000000003, 80.927299],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+            circle_marker_f3cce2c36c3426357eca97bfcb2aa4f6.bindTooltip(
+                `<div>
+                     Active monitor
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab24376e8a566ff7dda54316958f94dd = L.circleMarker(
+                [26.509953999999997, 80.249612],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+            circle_marker_ab24376e8a566ff7dda54316958f94dd.bindTooltip(
+                `<div>
+                     Active monitor
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d97d96817ab8f0d6ea7480212e73ee76 = L.circleMarker(
+                [26.90723, 80.98579000000001],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+            circle_marker_d97d96817ab8f0d6ea7480212e73ee76.bindTooltip(
+                `<div>
+                     Active monitor
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c374a6add0801bb116a688dd9949393 = L.circleMarker(
+                [26.428282, 80.327067],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+            circle_marker_5c374a6add0801bb116a688dd9949393.bindTooltip(
+                `<div>
+                     Active monitor
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a87f6816cfa668341a87c564968e9db = L.circleMarker(
+                [26.8821003, 80.9302753],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_b923fd13b25731fe45f76713f7902bcf);
+        
+    
+            circle_marker_9a87f6816cfa668341a87c564968e9db.bindTooltip(
+                `<div>
+                     Active monitor
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
