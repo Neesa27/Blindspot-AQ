@@ -9,6 +9,7 @@ query = f"""
 (
   nwr["amenity"="school"]({s},{w},{n},{e});
   nwr["landuse"="industrial"]({s},{w},{n},{e});
+  nwr["amenity"="hospital"]({s},{w},{n},{e});
 );
 out center;
 way["highway"~"^(motorway|trunk|primary)$"]({s},{w},{n},{e});

@@ -15,6 +15,7 @@ def km(lat, lon, pts):
 
 # Schools, industry and roads
 schools, industry, roads = [], [], []
+hospitals = []
 for el in json.loads(Path("data/osm.json").read_text())["elements"]:
     tags = el.get("tags", {})
     if "geometry" in el:
@@ -25,6 +26,8 @@ for el in json.loads(Path("data/osm.json").read_text())["elements"]:
         schools.append((c["lat"], c["lon"]))
     if tags.get("landuse") == "industrial":
         industry.append((c["lat"], c["lon"]))
+    if tags.get("amenity") == "hospital":
+        hospitals.append((c["lat"], c["lon"]))
 
 # Kilns, from either file type
 if Path("data/kilns.csv").exists():
@@ -50,6 +53,11 @@ if Path("data/extra_monitors.csv").exists():
 schools, industry, roads = array(schools), array(industry), array(roads)
 kilns, monitors = array(kilns), array(monitors)
 
+hospitals = array(hospitals)
+pd.DataFrame(hospitals, columns=["lat", "lon"]).to_csv("data/hospitals.csv", index=False)
+print(f"hospitals {len(hospitals)}")
+pd.DataFrame(schools, columns=["lat", "lon"]).to_csv("data/schools.csv", index=False)
+pd.DataFrame(kilns, columns=["lat", "lon"]).to_csv("data/kilns_used.csv", index=False)
 rows = []
 for lat in np.arange(BOX["south"] + 0.01, BOX["north"], 0.02):
     for lon in np.arange(BOX["west"] + 0.01, BOX["east"], 0.02):
@@ -60,11 +68,14 @@ for lat in np.arange(BOX["south"] + 0.01, BOX["north"], 0.02):
         gap_km = float(km(lat, lon, monitors).min()) if len(monitors) else 20.0
 
         source = (min(n_kilns, 5) / 5 + road + min(n_ind, 3) / 3) / 3
-        school = (1 + min(n_schools, 5)) / 6
+        n_hospitals = int((km(lat, lon, hospitals) <= 2).sum())
+        school = min(n_schools, 5) / 5
+        hospital = min(n_hospitals, 3) / 3
+        people = 0.6 * school + 0.4 * hospital
         gap = min(gap_km, 20) / 20
         rows.append(dict(lat=lat, lon=lon, kilns=n_kilns, industry=n_ind,
-                         road=road, schools=n_schools, monitor_km=gap_km,
-                         score=source * school * gap))
+                         road=road, schools=n_schools, hospitals=n_hospitals,
+                         monitor_km=gap_km, score=source * (0.2 + 0.8 * people) * gap))
 
 pd.DataFrame(rows).to_csv("data/grid.csv", index=False)
 pd.DataFrame(monitors, columns=["lat", "lon"]).to_csv("data/monitors_used.csv", index=False)
