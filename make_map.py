@@ -1,7 +1,7 @@
 import folium
 import numpy as np
 import pandas as pd
-from config import BOX
+from config import BOX, CITY, CONTACT
 
 grid = pd.read_csv("data/grid.csv")
 centre = [(BOX["south"] + BOX["north"]) / 2, (BOX["west"] + BOX["east"]) / 2]
@@ -70,23 +70,26 @@ note = ("<div style='position:fixed;bottom:20px;left:10px;z-index:9999;"
 m.get_root().html.add_child(folium.Element(note))
 from urllib.parse import quote
 
-EMAIL = "rokanpur@uppcb.in"
+EMAIL = CONTACT
 subject = "Request for air quality monitoring"
 body = ("To the Regional Officer,\n\n"
-        "I am concerned about air quality in this city. \n\n"
+        f"I am concerned about air quality in {CITY}. \n\n"
         "My concern is [describe it]\n\n"
         "A screening map of public data suggests checking these places:\n"
         + "\n".join(f"{i}. https://www.google.com/maps/search/?api=1&query={r.lat:.3f},{r.lon:.3f}"
             for i, r in enumerate(top, 1))
         + "\n\nThis is not a pollution measurement. Please consider temporary "
           "monitoring.\n\n[Your name]\n[Your contact number]")
-link = f"mailto:{EMAIL}?subject={quote(subject)}&body={quote(body)}"
+if "@" in EMAIL:
+    link, label = f"mailto:{EMAIL}?subject={quote(subject)}&body={quote(body)}", "Email your concern"
+else:
+    link, label = f"https://wa.me/{EMAIL}?text={quote(body)}", "WhatsApp your concern"
 
-button = (f"<div style='position:fixed;right:10px;top:50%;z-index:9999;"
+button = ("<div style='position:fixed;right:10px;top:50%;z-index:9999;"
           "background:white;color:black;padding:8px;text-align:center;font-size:12px'>"
-          f"<a href='{link}' style='display:block;background:#b30000;color:white;"
-          "padding:10px;text-decoration:none;font-weight:bold'>Email your concern</a>"
-          f"<div style='margin-top:6px'>or write to<br>{EMAIL}</div></div>")
+          f"<a href='{link}' target='_blank' style='display:block;background:#b30000;"
+          f"color:white;padding:10px;text-decoration:none;font-weight:bold'>{label}</a>"
+          f"<div style='margin-top:6px'>{CITY}: {EMAIL}</div></div>")
 m.get_root().html.add_child(folium.Element(button))
 m.save("docs/index.html")
 

@@ -2,16 +2,16 @@ To the Regional Officer, Pollution Control Board
 
 I request temporary air monitoring at these locations. A screening of public data ranks them highly for nearby pollution sources and distance from a monitor, with schools and hospitals counted:
 
-1. 26.550, 80.490 (0 schools, 3 hospitals, nearest monitor 18.8 km)
-2. 26.450, 80.250 (1 schools, 7 hospitals, nearest monitor 6.7 km)
-3. 26.590, 80.450 (0 schools, 0 hospitals, nearest monitor 18.3 km)
-4. 26.330, 80.470 (0 schools, 0 hospitals, nearest monitor 17.9 km)
-5. 26.530, 80.450 (0 schools, 0 hospitals, nearest monitor 14.2 km)
-6. 26.310, 80.270 (0 schools, 0 hospitals, nearest monitor 14.3 km)
-7. 26.470, 80.450 (0 schools, 0 hospitals, nearest monitor 12.6 km)
-8. 26.470, 80.370 (3 schools, 5 hospitals, nearest monitor 4.7 km)
-9. 26.410, 80.390 (1 schools, 4 hospitals, nearest monitor 6.6 km)
-10. 26.590, 80.210 (0 schools, 0 hospitals, nearest monitor 9.7 km)
+1. 27.220, 78.080 (3 schools, 1 hospitals, nearest monitor 6.3 km)
+2. 27.200, 78.040 (11 schools, 22 hospitals, nearest monitor 3.4 km)
+3. 27.220, 78.140 (0 schools, 0 hospitals, nearest monitor 11.7 km)
+4. 27.160, 77.980 (10 schools, 16 hospitals, nearest monitor 4.2 km)
+5. 27.320, 78.120 (0 schools, 1 hospitals, nearest monitor 13.5 km)
+6. 27.040, 77.860 (0 schools, 0 hospitals, nearest monitor 15.7 km)
+7. 27.120, 78.080 (1 schools, 1 hospitals, nearest monitor 7.0 km)
+8. 27.320, 77.880 (0 schools, 0 hospitals, nearest monitor 14.1 km)
+9. 27.320, 78.020 (1 schools, 0 hospitals, nearest monitor 9.2 km)
+10. 27.100, 77.860 (0 schools, 0 hospitals, nearest monitor 12.5 km)
 
 This is not a measurement of pollution.
 
